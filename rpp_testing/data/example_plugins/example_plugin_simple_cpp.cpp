@@ -26,7 +26,7 @@ class ComponentPluginSimpleCpp : public rpp_testing::MotionController2D
         rpp::params::ParameterDescription::create<std::string>("str_var", "test1"),
         rpp::params::ParameterDescription::create<TestStruct1>("struct1_var", TestStruct1{}),
         rpp::params::ParameterDescription::create<TestStruct2>("struct2_var", TestStruct2{}),
-        rpp::params::ParameterDescription::create<double>("validate_threshold", 5.0)
+        rpp::params::ParameterDescription::create<double>("validate_threshold", 5.0, false)
     )
 
     ComponentPluginSimpleCpp() = default;
