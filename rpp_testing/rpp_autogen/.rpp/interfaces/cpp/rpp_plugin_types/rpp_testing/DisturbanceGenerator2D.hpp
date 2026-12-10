@@ -10,6 +10,7 @@
 
 
 
+
 namespace rpp_testing{
 
 namespace hidden {
@@ -43,6 +44,7 @@ public:
 };
 
 }  // namespace
+
 
 // Include the adapter headers explicitly when constructing communication adapters.
 // Keeping their implementations separate prevents optimized native calls from

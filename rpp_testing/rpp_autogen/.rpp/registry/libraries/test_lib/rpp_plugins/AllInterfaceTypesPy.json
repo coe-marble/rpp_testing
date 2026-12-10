@@ -1,0 +1,23 @@
+{
+  "Name": "AllInterfaceTypesPy",
+  "PluginName": "test_lib::AllInterfaceTypesPy",
+  "Library": "test_lib",
+  "Description": "No description provided.",
+  "SourceFile": "plugins/example_all_interface_types_py.py",
+  "IsCasadi": false,
+  "SourceLanguage": "python",
+  "PluginType": "rpp_testing::TestInterfaceAll",
+  "PluginTypeClassName": "TestInterfaceAll",
+  "FullyQualifiedPluginClassName": "<class 'rpp_plugin_types.rpp_testing.TestInterfaceAll.TestInterfaceAll'>",
+  "FullyQualifiedClassName": "<class '_rpp_plugin_98c034da0eb36409.example_all_interface_types_py.AllInterfaceTypesPy'>",
+  "ClassName": "AllInterfaceTypesPy",
+  "PluginTypeLibrary": "rpp_testing",
+  "PluginTypeSourceFile": "/workspaces/rpp/ros2_ws/src/rpp_dev/src/rpp_testing/rpp_testing/rpp_autogen/.rpp/libraries/rpp_testing/plugin_types/test_plugin_types.capnp",
+  "PluginSharedLibraryPath": null,
+  "PluginTypeSharedLibraryPath": "cpp/shared/rpp_testing/plugin_types/TestInterfaceAll.so",
+  "PluginMetadata": {
+    "Parameters": {},
+    "Components": {}
+  },
+  "BuildType": "Release"
+}

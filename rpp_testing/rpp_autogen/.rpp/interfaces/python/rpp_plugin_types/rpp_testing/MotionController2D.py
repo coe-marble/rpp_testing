@@ -1,4 +1,6 @@
 
+from __future__ import annotations
+
 from typing import List, Dict, Any, Tuple
 from rpp_py.plugin import Plugin
 from rpp_py.context import ComponentContext

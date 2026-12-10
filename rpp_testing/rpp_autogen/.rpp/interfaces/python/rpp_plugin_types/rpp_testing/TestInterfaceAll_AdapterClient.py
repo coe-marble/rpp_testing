@@ -1,10 +1,13 @@
 
+from __future__ import annotations
+
 from typing import List, Dict, Any, Tuple
 import capnp
 import rpp_py.capnp_schema as capnp_schema
 from rpp_py.rpp_runtime_client_context import RppRuntimeClientContext
 from rpp_py.component_call_executor import ComponentCallExecutor
 from rpp_py.adapter_info import AdapterClientParams, AdapterClientInfo
+from rpp_py.interface_capability import CallbackExecutor, export_capability, import_capability
 from rpp_py.logger import RppLogger
 from rpp_plugin_types.rpp_testing.TestInterfaceAll import TestInterfaceAll
 from rpp_py.plugin_runtime import RuntimeConstants
@@ -50,6 +53,7 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
         self._runtime_client_context = None
         self._owns_runtime_client_context = False
         self._caller_loop = None
+        self._returned_capability = None
 
     def configure_adapter_client__(self, adapter_client_params: AdapterClientParams):
         self._adapter_client_params = adapter_client_params
@@ -170,6 +174,9 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
                 owned_executor.stop()
 
     async def _disconnect_adapter_client_on_executor__(self):
+        if self._returned_capability is not None:
+            self._returned_capability.close()
+            self._returned_capability = None
         self._adapter_client_params = None
         self._client = None
         self._runtime = None
@@ -194,6 +201,32 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
         wire.schemaId = 0
         return CallbackResult()
 
+    def _wire_client(self):
+        if self._returned_capability is not None:
+            return self._returned_capability.get()
+        return self._client
+
+    def _attach_wire_capability(self, lease, executor, loop):
+        self._returned_capability = lease
+        self._component_call_executor = executor
+        self._caller_loop = loop
+
+    def _borrow_wire_capability(self):
+        if self._returned_capability is not None:
+            return self._returned_capability.borrow()
+        if (self._runtime_client_context is not None
+                and asyncio.get_running_loop() is self._runtime_client_context._loop):
+            return self._client
+        return None
+
+    def _import_returned_capability(self, wire_client, library, interface):
+        if self._returned_capability is not None:
+            lease = self._returned_capability.retain_related(wire_client)
+        else:
+            lease = self._runtime_client_context.retain_returned_capability(wire_client)
+        return import_capability(lease, library, interface, logger=self._logger,
+                                 executor=self._component_call_executor, loop=self._caller_loop)
+
     
     def funcEmpty(self, **kwargs)-> None:
         if self._component_call_executor is None:
@@ -208,7 +241,11 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
         if self._component_call_executor is None:
             if self._caller_loop is not None:
                 if asyncio.get_running_loop() is not self._caller_loop:
-                    raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._funcEmpty_on_executor__()))
                 return await self._funcEmpty_on_executor__()
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
@@ -217,12 +254,14 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
                 self._funcEmpty_on_executor__()))
 
     async def _funcEmpty_on_executor__(self, **kwargs)-> None:
-        if self._client is None:
+        client = self._wire_client()
+        if client is None:
             raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
         self._logger.debug(
             f"Calling component: component={self._adapter_client_info.name!r}, "
             f"method='funcEmpty'.")
-        response = await self._client.funcEmpty()
+        
+        response = await client.funcEmpty()
         self._logger.debug(
             f"Component call completed: component={self._adapter_client_info.name!r}, "
             f"method='funcEmpty'.")
@@ -241,7 +280,11 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
         if self._component_call_executor is None:
             if self._caller_loop is not None:
                 if asyncio.get_running_loop() is not self._caller_loop:
-                    raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._funcWithSimpleParams_on_executor__(paramFloat=paramFloat, paramBool=paramBool)))
                 return await self._funcWithSimpleParams_on_executor__(paramFloat=paramFloat, paramBool=paramBool)
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
@@ -250,12 +293,14 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
                 self._funcWithSimpleParams_on_executor__(paramFloat=paramFloat, paramBool=paramBool)))
 
     async def _funcWithSimpleParams_on_executor__(self, paramFloat: float, paramBool: bool, **kwargs)-> float:
-        if self._client is None:
+        client = self._wire_client()
+        if client is None:
             raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
         self._logger.debug(
             f"Calling component: component={self._adapter_client_info.name!r}, "
             f"method='funcWithSimpleParams'.")
-        response = await self._client.funcWithSimpleParams(paramFloat=_to_capnp_value(paramFloat), paramBool=_to_capnp_value(paramBool))
+        
+        response = await client.funcWithSimpleParams(paramFloat=_to_capnp_value(paramFloat), paramBool=_to_capnp_value(paramBool))
         self._logger.debug(
             f"Component call completed: component={self._adapter_client_info.name!r}, "
             f"method='funcWithSimpleParams'.")
@@ -274,7 +319,11 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
         if self._component_call_executor is None:
             if self._caller_loop is not None:
                 if asyncio.get_running_loop() is not self._caller_loop:
-                    raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._funcWithStructParam_on_executor__(paramStruct1=paramStruct1, paramStruct2=paramStruct2)))
                 return await self._funcWithStructParam_on_executor__(paramStruct1=paramStruct1, paramStruct2=paramStruct2)
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
@@ -283,12 +332,14 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
                 self._funcWithStructParam_on_executor__(paramStruct1=paramStruct1, paramStruct2=paramStruct2)))
 
     async def _funcWithStructParam_on_executor__(self, paramStruct1: TestStruct1, paramStruct2: TestStruct2, **kwargs)-> TestStruct1:
-        if self._client is None:
+        client = self._wire_client()
+        if client is None:
             raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
         self._logger.debug(
             f"Calling component: component={self._adapter_client_info.name!r}, "
             f"method='funcWithStructParam'.")
-        response = await self._client.funcWithStructParam(paramStruct1=_to_capnp_value(paramStruct1), paramStruct2=_to_capnp_value(paramStruct2))
+        
+        response = await client.funcWithStructParam(paramStruct1=_to_capnp_value(paramStruct1), paramStruct2=_to_capnp_value(paramStruct2))
         self._logger.debug(
             f"Component call completed: component={self._adapter_client_info.name!r}, "
             f"method='funcWithStructParam'.")
@@ -307,7 +358,11 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
         if self._component_call_executor is None:
             if self._caller_loop is not None:
                 if asyncio.get_running_loop() is not self._caller_loop:
-                    raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._funcWithListParam_on_executor__(paramListFloat=paramListFloat, paramListStruct=paramListStruct)))
                 return await self._funcWithListParam_on_executor__(paramListFloat=paramListFloat, paramListStruct=paramListStruct)
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
@@ -316,12 +371,14 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
                 self._funcWithListParam_on_executor__(paramListFloat=paramListFloat, paramListStruct=paramListStruct)))
 
     async def _funcWithListParam_on_executor__(self, paramListFloat: List[float], paramListStruct: List[TestStruct1], **kwargs)-> List[float]:
-        if self._client is None:
+        client = self._wire_client()
+        if client is None:
             raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
         self._logger.debug(
             f"Calling component: component={self._adapter_client_info.name!r}, "
             f"method='funcWithListParam'.")
-        response = await self._client.funcWithListParam(paramListFloat=_to_capnp_value(paramListFloat), paramListStruct=_to_capnp_value(paramListStruct))
+        
+        response = await client.funcWithListParam(paramListFloat=_to_capnp_value(paramListFloat), paramListStruct=_to_capnp_value(paramListStruct))
         self._logger.debug(
             f"Component call completed: component={self._adapter_client_info.name!r}, "
             f"method='funcWithListParam'.")
@@ -340,7 +397,11 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
         if self._component_call_executor is None:
             if self._caller_loop is not None:
                 if asyncio.get_running_loop() is not self._caller_loop:
-                    raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._funcWithListOfStructParam_on_executor__(paramListStruct=paramListStruct)))
                 return await self._funcWithListOfStructParam_on_executor__(paramListStruct=paramListStruct)
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
@@ -349,12 +410,14 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
                 self._funcWithListOfStructParam_on_executor__(paramListStruct=paramListStruct)))
 
     async def _funcWithListOfStructParam_on_executor__(self, paramListStruct: List[TestStruct1], **kwargs)-> List[TestStruct2]:
-        if self._client is None:
+        client = self._wire_client()
+        if client is None:
             raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
         self._logger.debug(
             f"Calling component: component={self._adapter_client_info.name!r}, "
             f"method='funcWithListOfStructParam'.")
-        response = await self._client.funcWithListOfStructParam(paramListStruct=_to_capnp_value(paramListStruct))
+        
+        response = await client.funcWithListOfStructParam(paramListStruct=_to_capnp_value(paramListStruct))
         self._logger.debug(
             f"Component call completed: component={self._adapter_client_info.name!r}, "
             f"method='funcWithListOfStructParam'.")
@@ -373,7 +436,11 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
         if self._component_call_executor is None:
             if self._caller_loop is not None:
                 if asyncio.get_running_loop() is not self._caller_loop:
-                    raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._funcWithMultipleSimpleReturns_on_executor__()))
                 return await self._funcWithMultipleSimpleReturns_on_executor__()
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
@@ -382,12 +449,14 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
                 self._funcWithMultipleSimpleReturns_on_executor__()))
 
     async def _funcWithMultipleSimpleReturns_on_executor__(self, **kwargs)-> Tuple[float, bool]:
-        if self._client is None:
+        client = self._wire_client()
+        if client is None:
             raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
         self._logger.debug(
             f"Calling component: component={self._adapter_client_info.name!r}, "
             f"method='funcWithMultipleSimpleReturns'.")
-        response = await self._client.funcWithMultipleSimpleReturns()
+        
+        response = await client.funcWithMultipleSimpleReturns()
         self._logger.debug(
             f"Component call completed: component={self._adapter_client_info.name!r}, "
             f"method='funcWithMultipleSimpleReturns'.")
@@ -406,7 +475,11 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
         if self._component_call_executor is None:
             if self._caller_loop is not None:
                 if asyncio.get_running_loop() is not self._caller_loop:
-                    raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._funcWithMultipleStructReturns_on_executor__()))
                 return await self._funcWithMultipleStructReturns_on_executor__()
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
@@ -415,12 +488,14 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
                 self._funcWithMultipleStructReturns_on_executor__()))
 
     async def _funcWithMultipleStructReturns_on_executor__(self, **kwargs)-> Tuple[TestStruct1, TestStruct2]:
-        if self._client is None:
+        client = self._wire_client()
+        if client is None:
             raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
         self._logger.debug(
             f"Calling component: component={self._adapter_client_info.name!r}, "
             f"method='funcWithMultipleStructReturns'.")
-        response = await self._client.funcWithMultipleStructReturns()
+        
+        response = await client.funcWithMultipleStructReturns()
         self._logger.debug(
             f"Component call completed: component={self._adapter_client_info.name!r}, "
             f"method='funcWithMultipleStructReturns'.")
@@ -439,7 +514,11 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
         if self._component_call_executor is None:
             if self._caller_loop is not None:
                 if asyncio.get_running_loop() is not self._caller_loop:
-                    raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._funcWithMultipleListReturns_on_executor__()))
                 return await self._funcWithMultipleListReturns_on_executor__()
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
@@ -448,14 +527,133 @@ class TestInterfaceAll_AdapterClient(TestInterfaceAll):
                 self._funcWithMultipleListReturns_on_executor__()))
 
     async def _funcWithMultipleListReturns_on_executor__(self, **kwargs)-> Tuple[List[float], List[TestStruct1]]:
-        if self._client is None:
+        client = self._wire_client()
+        if client is None:
             raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
         self._logger.debug(
             f"Calling component: component={self._adapter_client_info.name!r}, "
             f"method='funcWithMultipleListReturns'.")
-        response = await self._client.funcWithMultipleListReturns()
+        
+        response = await client.funcWithMultipleListReturns()
         self._logger.debug(
             f"Component call completed: component={self._adapter_client_info.name!r}, "
             f"method='funcWithMultipleListReturns'.")
         return (response.resultListFloat, response.resultListStruct)
+
+    def funcWithInterfaceReturn(self, **kwargs)-> TestInterfaceAll | None:
+        if self._component_call_executor is None:
+            if self._caller_loop is not None:
+                raise RuntimeError("Use funcWithInterfaceReturn_async for a client owned by an asyncio loop.")
+            raise RuntimeError(
+                "Client is not connected. Call connect_adapter_client__() first.")
+        return self._component_call_executor.call(
+            self._funcWithInterfaceReturn_on_executor__())
+
+    async def funcWithInterfaceReturn_async(self, **kwargs)-> TestInterfaceAll | None:
+        if self._component_call_executor is None:
+            if self._caller_loop is not None:
+                if asyncio.get_running_loop() is not self._caller_loop:
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._funcWithInterfaceReturn_on_executor__()))
+                return await self._funcWithInterfaceReturn_on_executor__()
+            raise RuntimeError(
+                "Client is not connected. Call connect_adapter_client__() first.")
+        return await asyncio.wrap_future(
+            self._component_call_executor.submit(
+                self._funcWithInterfaceReturn_on_executor__()))
+
+    async def _funcWithInterfaceReturn_on_executor__(self, **kwargs)-> TestInterfaceAll | None:
+        client = self._wire_client()
+        if client is None:
+            raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
+        self._logger.debug(
+            f"Calling component: component={self._adapter_client_info.name!r}, "
+            f"method='funcWithInterfaceReturn'.")
+        
+        response = await client.funcWithInterfaceReturn()
+        self._logger.debug(
+            f"Component call completed: component={self._adapter_client_info.name!r}, "
+            f"method='funcWithInterfaceReturn'.")
+        return self._import_returned_capability(response.result, 'rpp_testing', 'TestInterfaceAll') if response._has('result') else None
+
+    def funcWithTextReturn(self, **kwargs)-> str:
+        if self._component_call_executor is None:
+            if self._caller_loop is not None:
+                raise RuntimeError("Use funcWithTextReturn_async for a client owned by an asyncio loop.")
+            raise RuntimeError(
+                "Client is not connected. Call connect_adapter_client__() first.")
+        return self._component_call_executor.call(
+            self._funcWithTextReturn_on_executor__())
+
+    async def funcWithTextReturn_async(self, **kwargs)-> str:
+        if self._component_call_executor is None:
+            if self._caller_loop is not None:
+                if asyncio.get_running_loop() is not self._caller_loop:
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._funcWithTextReturn_on_executor__()))
+                return await self._funcWithTextReturn_on_executor__()
+            raise RuntimeError(
+                "Client is not connected. Call connect_adapter_client__() first.")
+        return await asyncio.wrap_future(
+            self._component_call_executor.submit(
+                self._funcWithTextReturn_on_executor__()))
+
+    async def _funcWithTextReturn_on_executor__(self, **kwargs)-> str:
+        client = self._wire_client()
+        if client is None:
+            raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
+        self._logger.debug(
+            f"Calling component: component={self._adapter_client_info.name!r}, "
+            f"method='funcWithTextReturn'.")
+        
+        response = await client.funcWithTextReturn()
+        self._logger.debug(
+            f"Component call completed: component={self._adapter_client_info.name!r}, "
+            f"method='funcWithTextReturn'.")
+        return response.result
+
+    def funcWithDataReturn(self, **kwargs)-> bytes:
+        if self._component_call_executor is None:
+            if self._caller_loop is not None:
+                raise RuntimeError("Use funcWithDataReturn_async for a client owned by an asyncio loop.")
+            raise RuntimeError(
+                "Client is not connected. Call connect_adapter_client__() first.")
+        return self._component_call_executor.call(
+            self._funcWithDataReturn_on_executor__())
+
+    async def funcWithDataReturn_async(self, **kwargs)-> bytes:
+        if self._component_call_executor is None:
+            if self._caller_loop is not None:
+                if asyncio.get_running_loop() is not self._caller_loop:
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._funcWithDataReturn_on_executor__()))
+                return await self._funcWithDataReturn_on_executor__()
+            raise RuntimeError(
+                "Client is not connected. Call connect_adapter_client__() first.")
+        return await asyncio.wrap_future(
+            self._component_call_executor.submit(
+                self._funcWithDataReturn_on_executor__()))
+
+    async def _funcWithDataReturn_on_executor__(self, **kwargs)-> bytes:
+        client = self._wire_client()
+        if client is None:
+            raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
+        self._logger.debug(
+            f"Calling component: component={self._adapter_client_info.name!r}, "
+            f"method='funcWithDataReturn'.")
+        
+        response = await client.funcWithDataReturn()
+        self._logger.debug(
+            f"Component call completed: component={self._adapter_client_info.name!r}, "
+            f"method='funcWithDataReturn'.")
+        return response.result
 

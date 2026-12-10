@@ -1124,19 +1124,19 @@ const ::capnp::_::RawSchema s_a053e65fa99db042 = {
   1, 3, i_a053e65fa99db042, nullptr, nullptr, { &s_a053e65fa99db042, nullptr, nullptr, 0, 0, nullptr }, false
 };
 #endif  // !CAPNP_LITE
-static const ::capnp::_::AlignedData<131> b_cf77b73276d9369d = {
+static const ::capnp::_::AlignedData<167> b_cf77b73276d9369d = {
   {   0,   0,   0,   0,   6,   0,   6,   0,
     157,  54, 217, 118,  50, 183, 119, 207,
      36,   0,   0,   0,   3,   0,   0,   0,
     209, 187, 173, 219, 186, 173, 219, 186,
       0,   0,   0,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
-    242,   3,   0,   0,  25,   7,   0,   0,
+    242,   3,   0,   0, 181,   7,   0,   0,
      21,   0,   0,   0, 170,   1,   0,   0,
      45,   0,   0,   0,   7,   0,   0,   0,
      45,   0,   0,   0,  31,   0,   0,   0,
-     77,   0,   0,   0,   7,   2,   0,   0,
-    217,   1,   0,   0,   7,   0,   0,   0,
+     77,   0,   0,   0, 199,   2,   0,   0,
+    105,   2,   0,   0,   7,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
     114, 112, 112,  95, 116, 101, 115, 116,
     105, 110, 103,  47, 116, 101, 115, 116,
@@ -1155,71 +1155,95 @@ static const ::capnp::_::AlignedData<131> b_cf77b73276d9369d = {
       1,   0,   0,   0,  42,   0,   0,   0,
     116, 101, 115, 116,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
-     32,   0,   0,   0,   3,   0,   5,   0,
+     44,   0,   0,   0,   3,   0,   5,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
      79, 160, 242,  26,  51,  42, 182, 252,
     229, 128,  51, 244, 219, 145,   1, 246,
-    241,   0,   0,   0,  82,   0,   0,   0,
+     81,   1,   0,   0,  82,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     73,   1,   0,   0,   7,   0,   0,   0,
+      1,   0,   0,   0,   0,   0,   0,   0,
+    134, 201, 163,  33, 153,  88,  54, 143,
+    253, 250, 131, 239, 175, 210,  69, 193,
+     61,   1,   0,   0, 170,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     57,   1,   0,   0,   7,   0,   0,   0,
+      2,   0,   0,   0,   0,   0,   0,   0,
+    120,  55, 187,  63, 233,  77,  20, 190,
+    147, 157, 211, 216, 143, 199, 158, 176,
+     45,   1,   0,   0, 162,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     41,   1,   0,   0,   7,   0,   0,   0,
+      3,   0,   0,   0,   0,   0,   0,   0,
+     97, 237,  40, 236, 209, 230, 254, 185,
+    153,  84,  36,  88, 126, 100,  94, 144,
+     29,   1,   0,   0, 146,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     25,   1,   0,   0,   7,   0,   0,   0,
+      4,   0,   0,   0,   0,   0,   0,   0,
+    164,   8,  95, 163,   3, 223, 160, 217,
+    132, 122, 255, 250, 202, 145,  16, 135,
+     13,   1,   0,   0, 210,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     13,   1,   0,   0,   7,   0,   0,   0,
+      5,   0,   0,   0,   0,   0,   0,   0,
+      3, 169, 210,  82, 155, 199,   8, 182,
+    239, 159, 231, 206, 109,  33, 233, 232,
+      1,   1,   0,   0, 242,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      1,   1,   0,   0,   7,   0,   0,   0,
+      6,   0,   0,   0,   0,   0,   0,   0,
+     13, 106,   4, 128, 159, 125,   4, 170,
+    122, 198,  12,  10, 238,  91, 182, 179,
+    245,   0,   0,   0, 242,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+    245,   0,   0,   0,   7,   0,   0,   0,
+      7,   0,   0,   0,   0,   0,   0,   0,
+     84, 165, 241,   5, 107,  43,   1, 157,
+     67, 211, 127, 138, 138,  41,  15, 232,
+    233,   0,   0,   0, 226,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
     233,   0,   0,   0,   7,   0,   0,   0,
-      1,   0,   0,   0,   0,   0,   0,   0,
-    134, 201, 163,  33, 153,  88,  54, 143,
-    253, 250, 131, 239, 175, 210,  69, 193,
-    221,   0,   0,   0, 170,   0,   0,   0,
+      8,   0,   0,   0,   0,   0,   0,   0,
+    252,  51, 145, 187, 137, 153,  11, 183,
+    121,  34, 220, 200,  26,  17, 200, 160,
+    221,   0,   0,   0, 194,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
     217,   0,   0,   0,   7,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,
-    120,  55, 187,  63, 233,  77,  20, 190,
-    147, 157, 211, 216, 143, 199, 158, 176,
-    205,   0,   0,   0, 162,   0,   0,   0,
+      9,   0,   0,   0,   0,   0,   0,   0,
+    176,  34, 112, 138, 181, 226, 163, 182,
+    108, 241, 176,  28,  52,   1,  77, 199,
+    205,   0,   0,   0, 154,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
     201,   0,   0,   0,   7,   0,   0,   0,
-      3,   0,   0,   0,   0,   0,   0,   0,
-     97, 237,  40, 236, 209, 230, 254, 185,
-    153,  84,  36,  88, 126, 100,  94, 144,
-    189,   0,   0,   0, 146,   0,   0,   0,
+     10,   0,   0,   0,   0,   0,   0,   0,
+    107,  71, 121, 185,  81,  13,  33, 131,
+    166, 224, 118,  10, 244,  23, 159, 156,
+    189,   0,   0,   0, 154,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
     185,   0,   0,   0,   7,   0,   0,   0,
-      4,   0,   0,   0,   0,   0,   0,   0,
-    164,   8,  95, 163,   3, 223, 160, 217,
-    132, 122, 255, 250, 202, 145,  16, 135,
-    173,   0,   0,   0, 210,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,
-    173,   0,   0,   0,   7,   0,   0,   0,
-      5,   0,   0,   0,   0,   0,   0,   0,
-      3, 169, 210,  82, 155, 199,   8, 182,
-    239, 159, 231, 206, 109,  33, 233, 232,
-    161,   0,   0,   0, 242,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,
-    161,   0,   0,   0,   7,   0,   0,   0,
-      6,   0,   0,   0,   0,   0,   0,   0,
-     13, 106,   4, 128, 159, 125,   4, 170,
-    122, 198,  12,  10, 238,  91, 182, 179,
-    149,   0,   0,   0, 242,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,
-    149,   0,   0,   0,   7,   0,   0,   0,
-      7,   0,   0,   0,   0,   0,   0,   0,
-     84, 165, 241,   5, 107,  43,   1, 157,
-     67, 211, 127, 138, 138,  41,  15, 232,
-    137,   0,   0,   0, 226,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,
-    137,   0,   0,   0,   7,   0,   0,   0,
     102, 117, 110,  99,  69, 109, 112, 116,
     121,   0,   0,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   1,   0,
@@ -1255,32 +1279,50 @@ static const ::capnp::_::AlignedData<131> b_cf77b73276d9369d = {
      76, 105, 115, 116,  82, 101, 116, 117,
     114, 110, 115,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   1,   0,
+    102, 117, 110,  99,  87, 105, 116, 104,
+     73, 110, 116, 101, 114, 102,  97,  99,
+    101,  82, 101, 116, 117, 114, 110,   0,
+      0,   0,   0,   0,   0,   0,   1,   0,
+    102, 117, 110,  99,  87, 105, 116, 104,
+     84, 101, 120, 116,  82, 101, 116, 117,
+    114, 110,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   1,   0,
+    102, 117, 110,  99,  87, 105, 116, 104,
+     68,  97, 116,  97,  82, 101, 116, 117,
+    114, 110,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   1,   0,
       0,   0,   0,   0,   1,   0,   1,   0, }
 };
 ::capnp::word const* const bp_cf77b73276d9369d = b_cf77b73276d9369d.words;
 #if !CAPNP_LITE
 static const ::capnp::_::RawSchema* const d_cf77b73276d9369d[] = {
+  &s_83210d51b979476b,
   &s_871091cafaff7a84,
   &s_8f36589921a3c986,
   &s_905e647e58245499,
+  &s_9c9f17f40a76e0a6,
   &s_9d012b6b05f1a554,
+  &s_a0c8111ac8dc2279,
   &s_aa047d9f80046a0d,
   &s_b09ec78fd8d39d93,
   &s_b3b65bee0a0cc67a,
   &s_b608c79b52d2a903,
+  &s_b6a3e2b58a7022b0,
+  &s_b70b9989bb9133fc,
   &s_b9fee6d1ec28ed61,
   &s_be144de93fbb3778,
   &s_c145d2afef83fafd,
+  &s_c74d01341cb0f16c,
   &s_d9a0df03a35f08a4,
   &s_e80f298a8a7fd343,
   &s_e8e9216dcee79fef,
   &s_f60191dbf43380e5,
   &s_fcb62a331af2a04f,
 };
-static const uint16_t m_cf77b73276d9369d[] = {0, 4, 3, 7, 5, 6, 1, 2};
+static const uint16_t m_cf77b73276d9369d[] = {0, 10, 8, 4, 3, 7, 5, 6, 1, 2, 9};
 const ::capnp::_::RawSchema s_cf77b73276d9369d = {
-  0xcf77b73276d9369d, b_cf77b73276d9369d.words, 131, d_cf77b73276d9369d, m_cf77b73276d9369d,
-  16, 8, nullptr, nullptr, nullptr, { &s_cf77b73276d9369d, nullptr, nullptr, 0, 0, nullptr }, false
+  0xcf77b73276d9369d, b_cf77b73276d9369d.words, 167, d_cf77b73276d9369d, m_cf77b73276d9369d,
+  22, 11, nullptr, nullptr, nullptr, { &s_cf77b73276d9369d, nullptr, nullptr, 0, 0, nullptr }, false
 };
 #endif  // !CAPNP_LITE
 static const ::capnp::_::AlignedData<22> b_fcb62a331af2a04f = {
@@ -2167,6 +2209,257 @@ const ::capnp::_::RawSchema s_e80f298a8a7fd343 = {
   1, 2, i_e80f298a8a7fd343, nullptr, nullptr, { &s_e80f298a8a7fd343, nullptr, nullptr, 0, 0, nullptr }, false
 };
 #endif  // !CAPNP_LITE
+static const ::capnp::_::AlignedData<24> b_b70b9989bb9133fc = {
+  {   0,   0,   0,   0,   6,   0,   6,   0,
+    252,  51, 145, 187, 137, 153,  11, 183,
+     53,   0,   0,   0,   1,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   7,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     21,   0,   0,   0, 162,   2,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+    114, 112, 112,  95, 116, 101, 115, 116,
+    105, 110, 103,  47, 116, 101, 115, 116,
+     95, 112, 108, 117, 103, 105, 110,  95,
+    116, 121, 112, 101, 115,  46,  99,  97,
+    112, 110, 112,  58,  84, 101, 115, 116,
+     73, 110, 116, 101, 114, 102,  97,  99,
+    101,  65, 108, 108,  46, 102, 117, 110,
+     99,  87, 105, 116, 104,  73, 110, 116,
+    101, 114, 102,  97,  99, 101,  82, 101,
+    116, 117, 114, 110,  36,  80,  97, 114,
+     97, 109, 115,   0,   0,   0,   0,   0, }
+};
+::capnp::word const* const bp_b70b9989bb9133fc = b_b70b9989bb9133fc.words;
+#if !CAPNP_LITE
+const ::capnp::_::RawSchema s_b70b9989bb9133fc = {
+  0xb70b9989bb9133fc, b_b70b9989bb9133fc.words, 24, nullptr, nullptr,
+  0, 0, nullptr, nullptr, nullptr, { &s_b70b9989bb9133fc, nullptr, nullptr, 0, 0, nullptr }, false
+};
+#endif  // !CAPNP_LITE
+static const ::capnp::_::AlignedData<40> b_a0c8111ac8dc2279 = {
+  {   0,   0,   0,   0,   6,   0,   6,   0,
+    121,  34, 220, 200,  26,  17, 200, 160,
+     53,   0,   0,   0,   1,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      1,   0,   7,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     21,   0,   0,   0, 170,   2,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     53,   0,   0,   0,  63,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+    114, 112, 112,  95, 116, 101, 115, 116,
+    105, 110, 103,  47, 116, 101, 115, 116,
+     95, 112, 108, 117, 103, 105, 110,  95,
+    116, 121, 112, 101, 115,  46,  99,  97,
+    112, 110, 112,  58,  84, 101, 115, 116,
+     73, 110, 116, 101, 114, 102,  97,  99,
+    101,  65, 108, 108,  46, 102, 117, 110,
+     99,  87, 105, 116, 104,  73, 110, 116,
+    101, 114, 102,  97,  99, 101,  82, 101,
+    116, 117, 114, 110,  36,  82, 101, 115,
+    117, 108, 116, 115,   0,   0,   0,   0,
+      4,   0,   0,   0,   3,   0,   4,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   1,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     13,   0,   0,   0,  58,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      8,   0,   0,   0,   3,   0,   1,   0,
+     20,   0,   0,   0,   2,   0,   1,   0,
+    114, 101, 115, 117, 108, 116,   0,   0,
+     17,   0,   0,   0,   0,   0,   0,   0,
+    157,  54, 217, 118,  50, 183, 119, 207,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     17,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0, }
+};
+::capnp::word const* const bp_a0c8111ac8dc2279 = b_a0c8111ac8dc2279.words;
+#if !CAPNP_LITE
+static const ::capnp::_::RawSchema* const d_a0c8111ac8dc2279[] = {
+  &s_cf77b73276d9369d,
+};
+static const uint16_t m_a0c8111ac8dc2279[] = {0};
+static const uint16_t i_a0c8111ac8dc2279[] = {0};
+const ::capnp::_::RawSchema s_a0c8111ac8dc2279 = {
+  0xa0c8111ac8dc2279, b_a0c8111ac8dc2279.words, 40, d_a0c8111ac8dc2279, m_a0c8111ac8dc2279,
+  1, 1, i_a0c8111ac8dc2279, nullptr, nullptr, { &s_a0c8111ac8dc2279, nullptr, nullptr, 0, 0, nullptr }, true
+};
+#endif  // !CAPNP_LITE
+static const ::capnp::_::AlignedData<23> b_b6a3e2b58a7022b0 = {
+  {   0,   0,   0,   0,   6,   0,   6,   0,
+    176,  34, 112, 138, 181, 226, 163, 182,
+     53,   0,   0,   0,   1,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   7,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     21,   0,   0,   0, 122,   2,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+    114, 112, 112,  95, 116, 101, 115, 116,
+    105, 110, 103,  47, 116, 101, 115, 116,
+     95, 112, 108, 117, 103, 105, 110,  95,
+    116, 121, 112, 101, 115,  46,  99,  97,
+    112, 110, 112,  58,  84, 101, 115, 116,
+     73, 110, 116, 101, 114, 102,  97,  99,
+    101,  65, 108, 108,  46, 102, 117, 110,
+     99,  87, 105, 116, 104,  84, 101, 120,
+    116,  82, 101, 116, 117, 114, 110,  36,
+     80,  97, 114,  97, 109, 115,   0,   0, }
+};
+::capnp::word const* const bp_b6a3e2b58a7022b0 = b_b6a3e2b58a7022b0.words;
+#if !CAPNP_LITE
+const ::capnp::_::RawSchema s_b6a3e2b58a7022b0 = {
+  0xb6a3e2b58a7022b0, b_b6a3e2b58a7022b0.words, 23, nullptr, nullptr,
+  0, 0, nullptr, nullptr, nullptr, { &s_b6a3e2b58a7022b0, nullptr, nullptr, 0, 0, nullptr }, false
+};
+#endif  // !CAPNP_LITE
+static const ::capnp::_::AlignedData<39> b_c74d01341cb0f16c = {
+  {   0,   0,   0,   0,   6,   0,   6,   0,
+    108, 241, 176,  28,  52,   1,  77, 199,
+     53,   0,   0,   0,   1,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      1,   0,   7,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     21,   0,   0,   0, 130,   2,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     49,   0,   0,   0,  63,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+    114, 112, 112,  95, 116, 101, 115, 116,
+    105, 110, 103,  47, 116, 101, 115, 116,
+     95, 112, 108, 117, 103, 105, 110,  95,
+    116, 121, 112, 101, 115,  46,  99,  97,
+    112, 110, 112,  58,  84, 101, 115, 116,
+     73, 110, 116, 101, 114, 102,  97,  99,
+    101,  65, 108, 108,  46, 102, 117, 110,
+     99,  87, 105, 116, 104,  84, 101, 120,
+    116,  82, 101, 116, 117, 114, 110,  36,
+     82, 101, 115, 117, 108, 116, 115,   0,
+      4,   0,   0,   0,   3,   0,   4,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   1,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     13,   0,   0,   0,  58,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      8,   0,   0,   0,   3,   0,   1,   0,
+     20,   0,   0,   0,   2,   0,   1,   0,
+    114, 101, 115, 117, 108, 116,   0,   0,
+     12,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     12,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0, }
+};
+::capnp::word const* const bp_c74d01341cb0f16c = b_c74d01341cb0f16c.words;
+#if !CAPNP_LITE
+static const uint16_t m_c74d01341cb0f16c[] = {0};
+static const uint16_t i_c74d01341cb0f16c[] = {0};
+const ::capnp::_::RawSchema s_c74d01341cb0f16c = {
+  0xc74d01341cb0f16c, b_c74d01341cb0f16c.words, 39, nullptr, m_c74d01341cb0f16c,
+  0, 1, i_c74d01341cb0f16c, nullptr, nullptr, { &s_c74d01341cb0f16c, nullptr, nullptr, 0, 0, nullptr }, false
+};
+#endif  // !CAPNP_LITE
+static const ::capnp::_::AlignedData<23> b_83210d51b979476b = {
+  {   0,   0,   0,   0,   6,   0,   6,   0,
+    107,  71, 121, 185,  81,  13,  33, 131,
+     53,   0,   0,   0,   1,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   7,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     21,   0,   0,   0, 122,   2,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+    114, 112, 112,  95, 116, 101, 115, 116,
+    105, 110, 103,  47, 116, 101, 115, 116,
+     95, 112, 108, 117, 103, 105, 110,  95,
+    116, 121, 112, 101, 115,  46,  99,  97,
+    112, 110, 112,  58,  84, 101, 115, 116,
+     73, 110, 116, 101, 114, 102,  97,  99,
+    101,  65, 108, 108,  46, 102, 117, 110,
+     99,  87, 105, 116, 104,  68,  97, 116,
+     97,  82, 101, 116, 117, 114, 110,  36,
+     80,  97, 114,  97, 109, 115,   0,   0, }
+};
+::capnp::word const* const bp_83210d51b979476b = b_83210d51b979476b.words;
+#if !CAPNP_LITE
+const ::capnp::_::RawSchema s_83210d51b979476b = {
+  0x83210d51b979476b, b_83210d51b979476b.words, 23, nullptr, nullptr,
+  0, 0, nullptr, nullptr, nullptr, { &s_83210d51b979476b, nullptr, nullptr, 0, 0, nullptr }, false
+};
+#endif  // !CAPNP_LITE
+static const ::capnp::_::AlignedData<39> b_9c9f17f40a76e0a6 = {
+  {   0,   0,   0,   0,   6,   0,   6,   0,
+    166, 224, 118,  10, 244,  23, 159, 156,
+     53,   0,   0,   0,   1,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      1,   0,   7,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     21,   0,   0,   0, 130,   2,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     49,   0,   0,   0,  63,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+    114, 112, 112,  95, 116, 101, 115, 116,
+    105, 110, 103,  47, 116, 101, 115, 116,
+     95, 112, 108, 117, 103, 105, 110,  95,
+    116, 121, 112, 101, 115,  46,  99,  97,
+    112, 110, 112,  58,  84, 101, 115, 116,
+     73, 110, 116, 101, 114, 102,  97,  99,
+    101,  65, 108, 108,  46, 102, 117, 110,
+     99,  87, 105, 116, 104,  68,  97, 116,
+     97,  82, 101, 116, 117, 114, 110,  36,
+     82, 101, 115, 117, 108, 116, 115,   0,
+      4,   0,   0,   0,   3,   0,   4,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   1,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     13,   0,   0,   0,  58,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      8,   0,   0,   0,   3,   0,   1,   0,
+     20,   0,   0,   0,   2,   0,   1,   0,
+    114, 101, 115, 117, 108, 116,   0,   0,
+     13,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+     13,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0, }
+};
+::capnp::word const* const bp_9c9f17f40a76e0a6 = b_9c9f17f40a76e0a6.words;
+#if !CAPNP_LITE
+static const uint16_t m_9c9f17f40a76e0a6[] = {0};
+static const uint16_t i_9c9f17f40a76e0a6[] = {0};
+const ::capnp::_::RawSchema s_9c9f17f40a76e0a6 = {
+  0x9c9f17f40a76e0a6, b_9c9f17f40a76e0a6.words, 39, nullptr, m_9c9f17f40a76e0a6,
+  0, 1, i_9c9f17f40a76e0a6, nullptr, nullptr, { &s_9c9f17f40a76e0a6, nullptr, nullptr, 0, 0, nullptr }, false
+};
+#endif  // !CAPNP_LITE
 static const ::capnp::_::AlignedData<113> b_cf573d02b0c6a5cf = {
   {   0,   0,   0,   0,   6,   0,   6,   0,
     207, 165, 198, 176,   2,  61,  87, 207,
@@ -2174,7 +2467,7 @@ static const ::capnp::_::AlignedData<113> b_cf573d02b0c6a5cf = {
     209, 187, 173, 219, 186, 173, 219, 186,
       0,   0,   7,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
-    105,   7,   0,   0, 239,   7,   0,   0,
+      5,   8,   0,   0, 139,   8,   0,   0,
      21,   0,   0,   0, 210,   1,   0,   0,
      49,   0,   0,   0,   7,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
@@ -2298,7 +2591,7 @@ static const ::capnp::_::AlignedData<105> b_83d85854cc1c5ff1 = {
     209, 187, 173, 219, 186, 173, 219, 186,
       5,   0,   7,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
-    241,   7,   0,   0, 157,   8,   0,   0,
+    141,   8,   0,   0,  57,   9,   0,   0,
      21,   0,   0,   0, 186,   1,   0,   0,
      45,   0,   0,   0,   7,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
@@ -2417,7 +2710,7 @@ static const ::capnp::_::AlignedData<147> b_b8f1fa3488d3da21 = {
     209, 187, 173, 219, 186, 173, 219, 186,
       2,   0,   7,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
-    239,   8,   0,   0, 164,   9,   0,   0,
+    139,   9,   0,   0,  64,  10,   0,   0,
      21,   0,   0,   0, 226,   1,   0,   0,
      49,   0,   0,   0,   7,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
@@ -2575,7 +2868,7 @@ static const ::capnp::_::AlignedData<150> b_b2dd8add4db49ff7 = {
     209, 187, 173, 219, 186, 173, 219, 186,
       5,   0,   7,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
-    166,   9,   0,   0, 167,  10,   0,   0,
+     66,  10,   0,   0,  67,  11,   0,   0,
      21,   0,   0,   0, 218,   1,   0,   0,
      49,   0,   0,   0,   7,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,
@@ -2913,6 +3206,36 @@ TestInterfaceAll::Client::funcWithMultipleListReturnsRequest(::kj::Maybe< ::capn
       "rpp_testing/test_plugin_types.capnp:TestInterfaceAll", "funcWithMultipleListReturns",
       0xcf77b73276d9369dull, 7);
 }
+::capnp::Request< ::schema::rpp_testing::TestInterfaceAll::FuncWithInterfaceReturnParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithInterfaceReturnResults>
+TestInterfaceAll::Client::funcWithInterfaceReturnRequest(::kj::Maybe< ::capnp::MessageSize> sizeHint) {
+  return newCall< ::schema::rpp_testing::TestInterfaceAll::FuncWithInterfaceReturnParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithInterfaceReturnResults>(
+      0xcf77b73276d9369dull, 8, sizeHint, {false});
+}
+::kj::Promise<void> TestInterfaceAll::Server::funcWithInterfaceReturn(FuncWithInterfaceReturnContext) {
+  return ::capnp::Capability::Server::internalUnimplemented(
+      "rpp_testing/test_plugin_types.capnp:TestInterfaceAll", "funcWithInterfaceReturn",
+      0xcf77b73276d9369dull, 8);
+}
+::capnp::Request< ::schema::rpp_testing::TestInterfaceAll::FuncWithTextReturnParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithTextReturnResults>
+TestInterfaceAll::Client::funcWithTextReturnRequest(::kj::Maybe< ::capnp::MessageSize> sizeHint) {
+  return newCall< ::schema::rpp_testing::TestInterfaceAll::FuncWithTextReturnParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithTextReturnResults>(
+      0xcf77b73276d9369dull, 9, sizeHint, {true});
+}
+::kj::Promise<void> TestInterfaceAll::Server::funcWithTextReturn(FuncWithTextReturnContext) {
+  return ::capnp::Capability::Server::internalUnimplemented(
+      "rpp_testing/test_plugin_types.capnp:TestInterfaceAll", "funcWithTextReturn",
+      0xcf77b73276d9369dull, 9);
+}
+::capnp::Request< ::schema::rpp_testing::TestInterfaceAll::FuncWithDataReturnParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithDataReturnResults>
+TestInterfaceAll::Client::funcWithDataReturnRequest(::kj::Maybe< ::capnp::MessageSize> sizeHint) {
+  return newCall< ::schema::rpp_testing::TestInterfaceAll::FuncWithDataReturnParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithDataReturnResults>(
+      0xcf77b73276d9369dull, 10, sizeHint, {true});
+}
+::kj::Promise<void> TestInterfaceAll::Server::funcWithDataReturn(FuncWithDataReturnContext) {
+  return ::capnp::Capability::Server::internalUnimplemented(
+      "rpp_testing/test_plugin_types.capnp:TestInterfaceAll", "funcWithDataReturn",
+      0xcf77b73276d9369dull, 10);
+}
 ::capnp::Capability::Server::DispatchCallResult TestInterfaceAll::Server::dispatchCall(
     uint64_t interfaceId, uint16_t methodId,
     ::capnp::CallContext< ::capnp::AnyPointer, ::capnp::AnyPointer> context) {
@@ -2980,6 +3303,27 @@ TestInterfaceAll::Client::funcWithMultipleListReturnsRequest(::kj::Maybe< ::capn
       return {
         funcWithMultipleListReturns(::capnp::Capability::Server::internalGetTypedContext<
              ::schema::rpp_testing::TestInterfaceAll::FuncWithMultipleListReturnsParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithMultipleListReturnsResults>(context)),
+        false,
+        false
+      };
+    case 8:
+      return {
+        funcWithInterfaceReturn(::capnp::Capability::Server::internalGetTypedContext<
+             ::schema::rpp_testing::TestInterfaceAll::FuncWithInterfaceReturnParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithInterfaceReturnResults>(context)),
+        false,
+        false
+      };
+    case 9:
+      return {
+        funcWithTextReturn(::capnp::Capability::Server::internalGetTypedContext<
+             ::schema::rpp_testing::TestInterfaceAll::FuncWithTextReturnParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithTextReturnResults>(context)),
+        false,
+        false
+      };
+    case 10:
+      return {
+        funcWithDataReturn(::capnp::Capability::Server::internalGetTypedContext<
+             ::schema::rpp_testing::TestInterfaceAll::FuncWithDataReturnParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithDataReturnResults>(context)),
         false,
         false
       };
@@ -3189,6 +3533,78 @@ constexpr uint16_t TestInterfaceAll::FuncWithMultipleListReturnsResults::_capnpP
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 constexpr ::capnp::Kind TestInterfaceAll::FuncWithMultipleListReturnsResults::_capnpPrivate::kind;
 constexpr ::capnp::_::RawSchema const* TestInterfaceAll::FuncWithMultipleListReturnsResults::_capnpPrivate::schema;
+#endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+#endif  // !CAPNP_LITE
+
+// TestInterfaceAll::FuncWithInterfaceReturnParams
+#if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+constexpr uint16_t TestInterfaceAll::FuncWithInterfaceReturnParams::_capnpPrivate::dataWordSize;
+constexpr uint16_t TestInterfaceAll::FuncWithInterfaceReturnParams::_capnpPrivate::pointerCount;
+#endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+#if !CAPNP_LITE
+#if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+constexpr ::capnp::Kind TestInterfaceAll::FuncWithInterfaceReturnParams::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* TestInterfaceAll::FuncWithInterfaceReturnParams::_capnpPrivate::schema;
+#endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+#endif  // !CAPNP_LITE
+
+// TestInterfaceAll::FuncWithInterfaceReturnResults
+#if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+constexpr uint16_t TestInterfaceAll::FuncWithInterfaceReturnResults::_capnpPrivate::dataWordSize;
+constexpr uint16_t TestInterfaceAll::FuncWithInterfaceReturnResults::_capnpPrivate::pointerCount;
+#endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+#if !CAPNP_LITE
+#if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+constexpr ::capnp::Kind TestInterfaceAll::FuncWithInterfaceReturnResults::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* TestInterfaceAll::FuncWithInterfaceReturnResults::_capnpPrivate::schema;
+#endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+#endif  // !CAPNP_LITE
+
+// TestInterfaceAll::FuncWithTextReturnParams
+#if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+constexpr uint16_t TestInterfaceAll::FuncWithTextReturnParams::_capnpPrivate::dataWordSize;
+constexpr uint16_t TestInterfaceAll::FuncWithTextReturnParams::_capnpPrivate::pointerCount;
+#endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+#if !CAPNP_LITE
+#if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+constexpr ::capnp::Kind TestInterfaceAll::FuncWithTextReturnParams::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* TestInterfaceAll::FuncWithTextReturnParams::_capnpPrivate::schema;
+#endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+#endif  // !CAPNP_LITE
+
+// TestInterfaceAll::FuncWithTextReturnResults
+#if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+constexpr uint16_t TestInterfaceAll::FuncWithTextReturnResults::_capnpPrivate::dataWordSize;
+constexpr uint16_t TestInterfaceAll::FuncWithTextReturnResults::_capnpPrivate::pointerCount;
+#endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+#if !CAPNP_LITE
+#if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+constexpr ::capnp::Kind TestInterfaceAll::FuncWithTextReturnResults::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* TestInterfaceAll::FuncWithTextReturnResults::_capnpPrivate::schema;
+#endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+#endif  // !CAPNP_LITE
+
+// TestInterfaceAll::FuncWithDataReturnParams
+#if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+constexpr uint16_t TestInterfaceAll::FuncWithDataReturnParams::_capnpPrivate::dataWordSize;
+constexpr uint16_t TestInterfaceAll::FuncWithDataReturnParams::_capnpPrivate::pointerCount;
+#endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+#if !CAPNP_LITE
+#if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+constexpr ::capnp::Kind TestInterfaceAll::FuncWithDataReturnParams::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* TestInterfaceAll::FuncWithDataReturnParams::_capnpPrivate::schema;
+#endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+#endif  // !CAPNP_LITE
+
+// TestInterfaceAll::FuncWithDataReturnResults
+#if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+constexpr uint16_t TestInterfaceAll::FuncWithDataReturnResults::_capnpPrivate::dataWordSize;
+constexpr uint16_t TestInterfaceAll::FuncWithDataReturnResults::_capnpPrivate::pointerCount;
+#endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+#if !CAPNP_LITE
+#if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
+constexpr ::capnp::Kind TestInterfaceAll::FuncWithDataReturnResults::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* TestInterfaceAll::FuncWithDataReturnResults::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 

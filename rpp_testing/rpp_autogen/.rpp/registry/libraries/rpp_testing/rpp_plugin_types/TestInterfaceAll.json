@@ -210,12 +210,54 @@
           }
         }
       ]
+    },
+    {
+      "Name": "funcWithInterfaceReturn",
+      "Params": [],
+      "Results": [
+        {
+          "Name": "result",
+          "Type": {
+            "Name": "TestInterfaceAll",
+            "Kind": "interface",
+            "CapnpTypeDisplayName": "test_plugin_types.capnp:TestInterfaceAll",
+            "CapnpSchemaId": 14949618915449845405
+          }
+        }
+      ]
+    },
+    {
+      "Name": "funcWithTextReturn",
+      "Params": [],
+      "Results": [
+        {
+          "Name": "result",
+          "Type": {
+            "Name": "text",
+            "Kind": "primitive"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "funcWithDataReturn",
+      "Params": [],
+      "Results": [
+        {
+          "Name": "result",
+          "Type": {
+            "Name": "data",
+            "Kind": "primitive"
+          }
+        }
+      ]
     }
   ],
   "Library": "rpp_testing",
   "PluginTypeName": "rpp_testing::TestInterfaceAll",
   "Id": "rpp_testing__test_interface_all",
   "FullyQualifiedClassName": "<class 'rpp_plugin_types.rpp_testing.TestInterfaceAll.TestInterfaceAll'>",
+  "BuildType": "Release",
   "RegistryPluginTypeFile": "/workspaces/rpp/ros2_ws/src/rpp_dev/src/rpp_testing/rpp_testing/rpp_autogen/.rpp/registry/capnp/rpp_testing/test_plugin_types.capnp",
   "RegistryPluginTypeFileId": "badbadbadbadbbd1"
 }

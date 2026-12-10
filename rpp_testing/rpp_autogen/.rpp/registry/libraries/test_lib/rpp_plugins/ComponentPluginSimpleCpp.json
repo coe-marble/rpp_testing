@@ -20,17 +20,20 @@
       "int_var": {
         "name": "int_var",
         "type": "int",
-        "default_value": 2
+        "default_value": 2,
+        "read_only": true
       },
       "float_var": {
         "name": "float_var",
         "type": "float",
-        "default_value": 6.0
+        "default_value": 6.0,
+        "read_only": true
       },
       "str_var": {
         "name": "str_var",
         "type": "string",
-        "default_value": "test1"
+        "default_value": "test1",
+        "read_only": true
       },
       "struct1_var": {
         "name": "struct1_var",
@@ -51,7 +54,8 @@
             "type": "int",
             "default_value": 641
           }
-        }
+        },
+        "read_only": true
       },
       "struct2_var": {
         "name": "struct2_var",
@@ -100,15 +104,17 @@
               }
             ]
           }
-        }
+        },
+        "read_only": true
       },
       "validate_threshold": {
         "name": "validate_threshold",
         "type": "float",
-        "default_value": 5.0
+        "default_value": 5.0,
+        "read_only": false
       }
     },
     "Components": {}
   },
-  "BuildType": "RelWithDebInfo"
+  "BuildType": "Release"
 }

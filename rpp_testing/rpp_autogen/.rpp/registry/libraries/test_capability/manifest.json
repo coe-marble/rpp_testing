@@ -1,0 +1,42 @@
+{
+    "Library": "test_capability",
+    "Plugins": {
+        "test_capability::ReaderConsumer": {
+            "Name": "ReaderConsumer",
+            "PluginName": "test_capability::ReaderConsumer",
+            "PluginType": "test_capability::CapabilityConsumer",
+            "PluginTypeLibrary": "test_capability",
+            "Library": "test_capability",
+            "Description": "No description provided.",
+            "SourceFile": "src/reader_consumer.cpp",
+            "IsCasadi": false,
+            "SourceLanguage": "cpp",
+            "BuildType": "Release"
+        },
+        "test_capability::ReaderConsumerPy": {
+            "Name": "ReaderConsumerPy",
+            "PluginName": "test_capability::ReaderConsumerPy",
+            "PluginType": "test_capability::CapabilityConsumer",
+            "PluginTypeLibrary": "test_capability",
+            "Library": "test_capability",
+            "Description": "No description provided.",
+            "SourceFile": "src/reader_consumer.py",
+            "IsCasadi": false,
+            "SourceLanguage": "python",
+            "BuildType": "Release"
+        }
+    },
+    "PluginTypes": {
+        "test_capability::CapabilityConsumer": {
+            "Name": "CapabilityConsumer",
+            "PluginTypeName": "test_capability::CapabilityConsumer",
+            "Library": "test_capability",
+            "ClassName": "CapabilityConsumer",
+            "FullyQualifiedClassName": "<class 'rpp_plugin_types.test_capability.CapabilityConsumer.CapabilityConsumer'>",
+            "RegistryPluginTypeFile": "capnp/test_capability/capability.capnp",
+            "BuildType": "Release"
+        }
+    },
+    "Version": "0.0.1",
+    "RegisteredRppPluginRegistratorVersion": "0.2.3"
+}

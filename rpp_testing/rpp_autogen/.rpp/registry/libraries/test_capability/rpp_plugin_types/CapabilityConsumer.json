@@ -1,0 +1,146 @@
+{
+  "Name": "CapabilityConsumer",
+  "SourceFile": "/workspaces/rpp/ros2_ws/src/rpp_dev/src/rpp_testing/rpp_testing/rpp_autogen/.rpp/libraries/test_capability/plugin_types/capability.capnp",
+  "ClassName": "CapabilityConsumer",
+  "SourceLanguage": "capnp",
+  "Methods": [
+    {
+      "Name": "bindReader",
+      "Params": [
+        {
+          "Name": "reader",
+          "Type": {
+            "Name": "ValueReader",
+            "Kind": "interface",
+            "CapnpTypeDisplayName": "capability.capnp:ValueReader",
+            "CapnpSchemaId": 14955303876513320982
+          }
+        }
+      ],
+      "Results": []
+    },
+    {
+      "Name": "readBoundValue",
+      "Params": [],
+      "Results": [
+        {
+          "Name": "value",
+          "Type": {
+            "Name": "uint32",
+            "Kind": "primitive"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "readBoundSample",
+      "Params": [
+        {
+          "Name": "sample",
+          "Type": {
+            "Name": "Sample",
+            "Kind": "struct",
+            "CapnpTypeDisplayName": "capability.capnp:Sample"
+          }
+        },
+        {
+          "Name": "values",
+          "Type": {
+            "Name": "values",
+            "Kind": "list",
+            "ElementType": {
+              "Name": "uint32",
+              "Kind": "primitive"
+            }
+          }
+        },
+        {
+          "Name": "cells",
+          "Type": {
+            "Name": "data",
+            "Kind": "primitive"
+          }
+        },
+        {
+          "Name": "label",
+          "Type": {
+            "Name": "text",
+            "Kind": "primitive"
+          }
+        }
+      ],
+      "Results": [
+        {
+          "Name": "sample",
+          "Type": {
+            "Name": "Sample",
+            "Kind": "struct",
+            "CapnpTypeDisplayName": "capability.capnp:Sample"
+          }
+        },
+        {
+          "Name": "values",
+          "Type": {
+            "Name": "values",
+            "Kind": "list",
+            "ElementType": {
+              "Name": "uint32",
+              "Kind": "primitive"
+            }
+          }
+        },
+        {
+          "Name": "cells",
+          "Type": {
+            "Name": "data",
+            "Kind": "primitive"
+          }
+        },
+        {
+          "Name": "label",
+          "Type": {
+            "Name": "text",
+            "Kind": "primitive"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "copyReader",
+      "Params": [],
+      "Results": [
+        {
+          "Name": "reader",
+          "Type": {
+            "Name": "ValueReader",
+            "Kind": "interface",
+            "CapnpTypeDisplayName": "capability.capnp:ValueReader",
+            "CapnpSchemaId": 14955303876513320982
+          }
+        }
+      ]
+    },
+    {
+      "Name": "getReader",
+      "Params": [],
+      "Results": [
+        {
+          "Name": "reader",
+          "Type": {
+            "Name": "ValueReader",
+            "Kind": "interface",
+            "CapnpTypeDisplayName": "capability.capnp:ValueReader",
+            "CapnpSchemaId": 14955303876513320982
+          }
+        }
+      ]
+    }
+  ],
+  "Library": "test_capability",
+  "PluginTypeName": "test_capability::CapabilityConsumer",
+  "Id": "test_capability__capability_consumer",
+  "FullyQualifiedClassName": "<class 'rpp_plugin_types.test_capability.CapabilityConsumer.CapabilityConsumer'>",
+  "BuildType": "Release",
+  "RegistryPluginTypeFile": "/workspaces/rpp/ros2_ws/src/rpp_dev/src/rpp_testing/rpp_testing/rpp_autogen/.rpp/registry/capnp/test_capability/capability.capnp",
+  "RegistryPluginTypeFileId": "bfbbfe0ab8cf36c8"
+}

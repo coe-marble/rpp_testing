@@ -1,0 +1,23 @@
+{
+  "Name": "ReaderConsumerPy",
+  "PluginName": "test_capability::ReaderConsumerPy",
+  "Library": "test_capability",
+  "Description": "No description provided.",
+  "SourceFile": "src/reader_consumer.py",
+  "IsCasadi": false,
+  "SourceLanguage": "python",
+  "PluginType": "test_capability::CapabilityConsumer",
+  "PluginTypeClassName": "CapabilityConsumer",
+  "FullyQualifiedPluginClassName": "<class 'rpp_plugin_types.test_capability.CapabilityConsumer.CapabilityConsumer'>",
+  "FullyQualifiedClassName": "<class '_rpp_plugin_363d4ee3d835902b.reader_consumer.ReaderConsumerPy'>",
+  "ClassName": "ReaderConsumerPy",
+  "PluginTypeLibrary": "test_capability",
+  "PluginTypeSourceFile": "/workspaces/rpp/ros2_ws/src/rpp_dev/src/rpp_testing/rpp_testing/rpp_autogen/.rpp/libraries/test_capability/plugin_types/capability.capnp",
+  "PluginSharedLibraryPath": null,
+  "PluginTypeSharedLibraryPath": "cpp/shared/test_capability/plugin_types/CapabilityConsumer.so",
+  "PluginMetadata": {
+    "Parameters": {},
+    "Components": {}
+  },
+  "BuildType": "Release"
+}

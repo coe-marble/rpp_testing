@@ -1,0 +1,5 @@
+{
+    "Library": "test_capability",
+    "Version": "0.0.1",
+    "Dependencies": ["rpp_common"]
+}

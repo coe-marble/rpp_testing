@@ -1,10 +1,13 @@
 
+from __future__ import annotations
+
 from typing import List, Dict, Any, Tuple
 import capnp
 import rpp_py.capnp_schema as capnp_schema
 from rpp_py.rpp_runtime_client_context import RppRuntimeClientContext
 from rpp_py.component_call_executor import ComponentCallExecutor
 from rpp_py.adapter_info import AdapterClientParams, AdapterClientInfo
+from rpp_py.interface_capability import CallbackExecutor, export_capability, import_capability
 from rpp_py.logger import RppLogger
 from rpp_plugin_types.rpp_testing.MotionController2D import MotionController2D
 from rpp_py.plugin_runtime import RuntimeConstants
@@ -50,6 +53,7 @@ class MotionController2D_AdapterClient(MotionController2D):
         self._runtime_client_context = None
         self._owns_runtime_client_context = False
         self._caller_loop = None
+        self._returned_capability = None
 
     def configure_adapter_client__(self, adapter_client_params: AdapterClientParams):
         self._adapter_client_params = adapter_client_params
@@ -170,6 +174,9 @@ class MotionController2D_AdapterClient(MotionController2D):
                 owned_executor.stop()
 
     async def _disconnect_adapter_client_on_executor__(self):
+        if self._returned_capability is not None:
+            self._returned_capability.close()
+            self._returned_capability = None
         self._adapter_client_params = None
         self._client = None
         self._runtime = None
@@ -194,6 +201,32 @@ class MotionController2D_AdapterClient(MotionController2D):
         wire.schemaId = 0
         return CallbackResult()
 
+    def _wire_client(self):
+        if self._returned_capability is not None:
+            return self._returned_capability.get()
+        return self._client
+
+    def _attach_wire_capability(self, lease, executor, loop):
+        self._returned_capability = lease
+        self._component_call_executor = executor
+        self._caller_loop = loop
+
+    def _borrow_wire_capability(self):
+        if self._returned_capability is not None:
+            return self._returned_capability.borrow()
+        if (self._runtime_client_context is not None
+                and asyncio.get_running_loop() is self._runtime_client_context._loop):
+            return self._client
+        return None
+
+    def _import_returned_capability(self, wire_client, library, interface):
+        if self._returned_capability is not None:
+            lease = self._returned_capability.retain_related(wire_client)
+        else:
+            lease = self._runtime_client_context.retain_returned_capability(wire_client)
+        return import_capability(lease, library, interface, logger=self._logger,
+                                 executor=self._component_call_executor, loop=self._caller_loop)
+
     
     def step(self, state: Odometry2D, dt: float, **kwargs)-> VectorPlanar:
         if self._component_call_executor is None:
@@ -208,7 +241,11 @@ class MotionController2D_AdapterClient(MotionController2D):
         if self._component_call_executor is None:
             if self._caller_loop is not None:
                 if asyncio.get_running_loop() is not self._caller_loop:
-                    raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._step_on_executor__(state=state, dt=dt)))
                 return await self._step_on_executor__(state=state, dt=dt)
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
@@ -217,12 +254,14 @@ class MotionController2D_AdapterClient(MotionController2D):
                 self._step_on_executor__(state=state, dt=dt)))
 
     async def _step_on_executor__(self, state: Odometry2D, dt: float, **kwargs)-> VectorPlanar:
-        if self._client is None:
+        client = self._wire_client()
+        if client is None:
             raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
         self._logger.debug(
             f"Calling component: component={self._adapter_client_info.name!r}, "
             f"method='step'.")
-        response = await self._client.step(state=_to_capnp_value(state), dt=_to_capnp_value(dt))
+        
+        response = await client.step(state=_to_capnp_value(state), dt=_to_capnp_value(dt))
         self._logger.debug(
             f"Component call completed: component={self._adapter_client_info.name!r}, "
             f"method='step'.")
@@ -241,7 +280,11 @@ class MotionController2D_AdapterClient(MotionController2D):
         if self._component_call_executor is None:
             if self._caller_loop is not None:
                 if asyncio.get_running_loop() is not self._caller_loop:
-                    raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    if self._returned_capability is None:
+                        raise RuntimeError("Use the asyncio loop that owns this component client.")
+                    return await asyncio.wrap_future(
+                        CallbackExecutor(self._caller_loop).submit(
+                            self._validate_on_executor__(state=state)))
                 return await self._validate_on_executor__(state=state)
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
@@ -250,12 +293,14 @@ class MotionController2D_AdapterClient(MotionController2D):
                 self._validate_on_executor__(state=state)))
 
     async def _validate_on_executor__(self, state: Odometry2D, **kwargs)-> bool:
-        if self._client is None:
+        client = self._wire_client()
+        if client is None:
             raise RuntimeError("Client is not configured. Please call configure_adapter_client__() first.")
         self._logger.debug(
             f"Calling component: component={self._adapter_client_info.name!r}, "
             f"method='validate'.")
-        response = await self._client.validate(state=_to_capnp_value(state))
+        
+        response = await client.validate(state=_to_capnp_value(state))
         self._logger.debug(
             f"Component call completed: component={self._adapter_client_info.name!r}, "
             f"method='validate'.")

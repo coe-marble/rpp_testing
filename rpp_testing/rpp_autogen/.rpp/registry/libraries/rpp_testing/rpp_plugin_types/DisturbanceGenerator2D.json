@@ -95,6 +95,7 @@
   "PluginTypeName": "rpp_testing::DisturbanceGenerator2D",
   "Id": "rpp_testing__disturbance_generator2_d",
   "FullyQualifiedClassName": "<class 'rpp_plugin_types.rpp_testing.DisturbanceGenerator2D.DisturbanceGenerator2D'>",
+  "BuildType": "Release",
   "RegistryPluginTypeFile": "/workspaces/rpp/ros2_ws/src/rpp_dev/src/rpp_testing/rpp_testing/rpp_autogen/.rpp/registry/capnp/rpp_testing/test_plugin_types.capnp",
   "RegistryPluginTypeFileId": "badbadbadbadbbd1"
 }

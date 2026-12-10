@@ -1,4 +1,6 @@
 
+from __future__ import annotations
+
 from typing import List, Dict, Any, Tuple
 from rpp_py.plugin import Plugin
 from rpp_py.context import ComponentContext
@@ -81,6 +83,33 @@ class TestInterfaceAll(Plugin):
 
     async def funcWithMultipleListReturns_async(self, **kwargs)-> Tuple[List[float], List[TestStruct1]]:
         result = self.funcWithMultipleListReturns(**kwargs)
+        if inspect.isawaitable(result):
+            return await result
+        return result
+
+    def funcWithInterfaceReturn(self, **kwargs)-> TestInterfaceAll | None:
+        raise NotImplementedError("This method should be implemented in the plugin class.")
+
+    async def funcWithInterfaceReturn_async(self, **kwargs)-> TestInterfaceAll | None:
+        result = self.funcWithInterfaceReturn(**kwargs)
+        if inspect.isawaitable(result):
+            return await result
+        return result
+
+    def funcWithTextReturn(self, **kwargs)-> str:
+        raise NotImplementedError("This method should be implemented in the plugin class.")
+
+    async def funcWithTextReturn_async(self, **kwargs)-> str:
+        result = self.funcWithTextReturn(**kwargs)
+        if inspect.isawaitable(result):
+            return await result
+        return result
+
+    def funcWithDataReturn(self, **kwargs)-> bytes:
+        raise NotImplementedError("This method should be implemented in the plugin class.")
+
+    async def funcWithDataReturn_async(self, **kwargs)-> bytes:
+        result = self.funcWithDataReturn(**kwargs)
         if inspect.isawaitable(result):
             return await result
         return result

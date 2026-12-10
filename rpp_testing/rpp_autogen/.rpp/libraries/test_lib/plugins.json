@@ -2,6 +2,11 @@
     "Library": "test_lib",
     "Plugins": [
         {
+            "Name": "AllInterfaceTypesPy",
+            "Path": "plugins/example_all_interface_types_py.py",
+            "Type": "file"
+        },
+        {
             "Name": "ComponentPluginComplexPy",
             "Path": "plugins/example_plugin_complex_py.py",
             "Type": "file"

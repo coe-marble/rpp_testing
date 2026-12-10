@@ -102,5 +102,5 @@
       "ctl_disturbance": "rpp_testing::DisturbanceGenerator2D"
     }
   },
-  "BuildType": "RelWithDebInfo"
+  "BuildType": "Release"
 }

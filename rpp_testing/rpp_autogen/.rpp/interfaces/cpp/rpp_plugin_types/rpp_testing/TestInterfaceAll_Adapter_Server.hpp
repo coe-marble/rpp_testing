@@ -14,6 +14,7 @@
 #include "rpp_cpp/capnp_server.hpp"
 #include "rpp_cpp/context.hpp"
 #include "rpp_cpp/logger.hpp"
+#include "rpp_plugin_types/rpp_testing/TestInterfaceAll_Capability.hpp"
 
 namespace rpp_testing::hidden{
 
@@ -23,11 +24,15 @@ class TestInterfaceAll_Adapter_Server
 {
 
 private:
+    static void capability_module_marker() {}
+    std::shared_ptr<void> capability_module_ = rpp::retain_capability_module(
+        reinterpret_cast<const void *>(&capability_module_marker));
     rpp_testing::TestInterfaceAll* backend_;
     std::shared_ptr<rpp::ServerAdapterParams> params_ = nullptr;
     std::shared_ptr<rpp::RppLogger> logger_;
     rpp::ServerAdapterInfo info_;
     std::unique_ptr<rpp::runtime::CapnpServer> rpc_server_ = nullptr;
+
 
 public:
 
@@ -65,6 +70,7 @@ public:
         if (!params) {
             throw std::invalid_argument("Params cannot be null");
         }
+
         params_ = params;
         info_.name = params->name;
         info_.plugin_name = params->plugin_name;
@@ -79,6 +85,7 @@ public:
     }
 
     void close_adapter_server__() override {
+
         RPP_LOG_DEBUG(*logger_, "Stopping adapter RPC server: component=%s.",
                       info_.name.c_str());
         rpc_server_.reset();
@@ -176,6 +183,36 @@ public:
         context.getResults().setResultListFloat(std::get<0>(result));
         context.getResults().setResultListStruct(std::get<1>(result));
         RPP_LOG_DEBUG(*logger_, "Backend completed: component=%s method=funcWithMultipleListReturns.", info_.name.c_str());
+        return ::kj::READY_NOW;
+
+}
+    
+    ::kj::Promise<void> funcWithInterfaceReturn(FuncWithInterfaceReturnContext context) override {
+        RPP_LOG_DEBUG(*logger_, "Received request: component=%s method=funcWithInterfaceReturn.", info_.name.c_str());
+        // Call the backend method and set the results in the context
+        auto result = backend_->funcWithInterfaceReturn();
+        if (result) {context.getResults().setResult(::rpp_testing::hidden::export_capability_TestInterfaceAll(std::move(result), capability_module_));}
+        RPP_LOG_DEBUG(*logger_, "Backend completed: component=%s method=funcWithInterfaceReturn.", info_.name.c_str());
+        return ::kj::READY_NOW;
+
+}
+    
+    ::kj::Promise<void> funcWithTextReturn(FuncWithTextReturnContext context) override {
+        RPP_LOG_DEBUG(*logger_, "Received request: component=%s method=funcWithTextReturn.", info_.name.c_str());
+        // Call the backend method and set the results in the context
+        auto result = backend_->funcWithTextReturn();
+        context.getResults().setResult(kj::StringPtr(result.data(), result.size()));
+        RPP_LOG_DEBUG(*logger_, "Backend completed: component=%s method=funcWithTextReturn.", info_.name.c_str());
+        return ::kj::READY_NOW;
+
+}
+    
+    ::kj::Promise<void> funcWithDataReturn(FuncWithDataReturnContext context) override {
+        RPP_LOG_DEBUG(*logger_, "Received request: component=%s method=funcWithDataReturn.", info_.name.c_str());
+        // Call the backend method and set the results in the context
+        auto result = backend_->funcWithDataReturn();
+        context.getResults().setResult(result);
+        RPP_LOG_DEBUG(*logger_, "Backend completed: component=%s method=funcWithDataReturn.", info_.name.c_str());
         return ::kj::READY_NOW;
 
 }

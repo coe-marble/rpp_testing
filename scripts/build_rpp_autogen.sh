@@ -92,18 +92,27 @@ for runtime_library in librpp_cpp.so librpp_cpp_core.so; do
 done
 
 source_setup "${WORKSPACE}/install/setup.bash"
+export PYTHONPATH="${WORKSPACE}/src/rpp_dev/src/rpp_testing${PYTHONPATH:+:${PYTHONPATH}}"
 export RPP_USE_ROS2_COMPILATION=true
 
 rpp registry config set RPP_CPP_CORE_PATH "${RPP_CPP_CORE_PATH}"
 rpp registry config set USE_ROS2_COMPILATION true
 mkdir -p "${AUTOGEN_DIR}"
 rpp test setup_tmp_rpp_with_test_plugins "${AUTOGEN_DIR}" --override
+RPP_HOME="${AUTOGEN_DIR}/.rpp" rpp library register \
+  "${RPP_TESTING_PACKAGE_DIR}/data/test_libs/test_capability"
+
+capability_schema="${AUTOGEN_DIR}/.rpp/interfaces/cpp/capnp_gen/test_capability/capability.capnp.c++"
+if [[ ! -f "${capability_schema}" ]]; then
+  echo "Missing generated capability fixture: ${capability_schema}" >&2
+  exit 1
+fi
 
 # Catch an outdated schema checkout before publishing a fixture rpp_cpp cannot use.
 for sample in AllocationFixedSample AllocationEnvelope AllocationEvolvedSample AllocationHintedSample; do
   header="${AUTOGEN_DIR}/.rpp/interfaces/cpp/rpp_schema/rpp_testing/${sample}.hpp"
   if [[ ! -f "${header}" ]]; then
-    echo "Missing generated fixture header: ${header}. Update rpp_common's test schemas." >&2
+    echo "Missing generated fixture header: ${header}. Check rpp_testing's bundled schemas." >&2
     exit 1
   fi
 done

@@ -57,6 +57,12 @@ CAPNP_DECLARE_SCHEMA(aa047d9f80046a0d);
 CAPNP_DECLARE_SCHEMA(b3b65bee0a0cc67a);
 CAPNP_DECLARE_SCHEMA(9d012b6b05f1a554);
 CAPNP_DECLARE_SCHEMA(e80f298a8a7fd343);
+CAPNP_DECLARE_SCHEMA(b70b9989bb9133fc);
+CAPNP_DECLARE_SCHEMA(a0c8111ac8dc2279);
+CAPNP_DECLARE_SCHEMA(b6a3e2b58a7022b0);
+CAPNP_DECLARE_SCHEMA(c74d01341cb0f16c);
+CAPNP_DECLARE_SCHEMA(83210d51b979476b);
+CAPNP_DECLARE_SCHEMA(9c9f17f40a76e0a6);
 CAPNP_DECLARE_SCHEMA(cf573d02b0c6a5cf);
 CAPNP_DECLARE_SCHEMA(83d85854cc1c5ff1);
 CAPNP_DECLARE_SCHEMA(b8f1fa3488d3da21);
@@ -440,6 +446,12 @@ struct TestInterfaceAll {
   struct FuncWithMultipleStructReturnsResults;
   struct FuncWithMultipleListReturnsParams;
   struct FuncWithMultipleListReturnsResults;
+  struct FuncWithInterfaceReturnParams;
+  struct FuncWithInterfaceReturnResults;
+  struct FuncWithTextReturnParams;
+  struct FuncWithTextReturnResults;
+  struct FuncWithDataReturnParams;
+  struct FuncWithDataReturnResults;
 
   #if !CAPNP_LITE
   struct _capnpPrivate {
@@ -683,6 +695,96 @@ struct TestInterfaceAll::FuncWithMultipleListReturnsResults {
 
   struct _capnpPrivate {
     CAPNP_DECLARE_STRUCT_HEADER(e80f298a8a7fd343, 0, 2)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct TestInterfaceAll::FuncWithInterfaceReturnParams {
+  FuncWithInterfaceReturnParams() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(b70b9989bb9133fc, 0, 0)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct TestInterfaceAll::FuncWithInterfaceReturnResults {
+  FuncWithInterfaceReturnResults() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(a0c8111ac8dc2279, 0, 1)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct TestInterfaceAll::FuncWithTextReturnParams {
+  FuncWithTextReturnParams() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(b6a3e2b58a7022b0, 0, 0)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct TestInterfaceAll::FuncWithTextReturnResults {
+  FuncWithTextReturnResults() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(c74d01341cb0f16c, 0, 1)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct TestInterfaceAll::FuncWithDataReturnParams {
+  FuncWithDataReturnParams() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(83210d51b979476b, 0, 0)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct TestInterfaceAll::FuncWithDataReturnResults {
+  FuncWithDataReturnResults() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(9c9f17f40a76e0a6, 0, 1)
     #if !CAPNP_LITE
     static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
     #endif  // !CAPNP_LITE
@@ -2331,6 +2433,12 @@ public:
       ::kj::Maybe< ::capnp::MessageSize> sizeHint = nullptr);
   ::capnp::Request< ::schema::rpp_testing::TestInterfaceAll::FuncWithMultipleListReturnsParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithMultipleListReturnsResults> funcWithMultipleListReturnsRequest(
       ::kj::Maybe< ::capnp::MessageSize> sizeHint = nullptr);
+  ::capnp::Request< ::schema::rpp_testing::TestInterfaceAll::FuncWithInterfaceReturnParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithInterfaceReturnResults> funcWithInterfaceReturnRequest(
+      ::kj::Maybe< ::capnp::MessageSize> sizeHint = nullptr);
+  ::capnp::Request< ::schema::rpp_testing::TestInterfaceAll::FuncWithTextReturnParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithTextReturnResults> funcWithTextReturnRequest(
+      ::kj::Maybe< ::capnp::MessageSize> sizeHint = nullptr);
+  ::capnp::Request< ::schema::rpp_testing::TestInterfaceAll::FuncWithDataReturnParams,  ::schema::rpp_testing::TestInterfaceAll::FuncWithDataReturnResults> funcWithDataReturnRequest(
+      ::kj::Maybe< ::capnp::MessageSize> sizeHint = nullptr);
 
 protected:
   Client() = default;
@@ -2379,6 +2487,18 @@ protected:
   typedef  ::schema::rpp_testing::TestInterfaceAll::FuncWithMultipleListReturnsResults FuncWithMultipleListReturnsResults;
   typedef ::capnp::CallContext<FuncWithMultipleListReturnsParams, FuncWithMultipleListReturnsResults> FuncWithMultipleListReturnsContext;
   virtual ::kj::Promise<void> funcWithMultipleListReturns(FuncWithMultipleListReturnsContext context);
+  typedef  ::schema::rpp_testing::TestInterfaceAll::FuncWithInterfaceReturnParams FuncWithInterfaceReturnParams;
+  typedef  ::schema::rpp_testing::TestInterfaceAll::FuncWithInterfaceReturnResults FuncWithInterfaceReturnResults;
+  typedef ::capnp::CallContext<FuncWithInterfaceReturnParams, FuncWithInterfaceReturnResults> FuncWithInterfaceReturnContext;
+  virtual ::kj::Promise<void> funcWithInterfaceReturn(FuncWithInterfaceReturnContext context);
+  typedef  ::schema::rpp_testing::TestInterfaceAll::FuncWithTextReturnParams FuncWithTextReturnParams;
+  typedef  ::schema::rpp_testing::TestInterfaceAll::FuncWithTextReturnResults FuncWithTextReturnResults;
+  typedef ::capnp::CallContext<FuncWithTextReturnParams, FuncWithTextReturnResults> FuncWithTextReturnContext;
+  virtual ::kj::Promise<void> funcWithTextReturn(FuncWithTextReturnContext context);
+  typedef  ::schema::rpp_testing::TestInterfaceAll::FuncWithDataReturnParams FuncWithDataReturnParams;
+  typedef  ::schema::rpp_testing::TestInterfaceAll::FuncWithDataReturnResults FuncWithDataReturnResults;
+  typedef ::capnp::CallContext<FuncWithDataReturnParams, FuncWithDataReturnResults> FuncWithDataReturnContext;
+  virtual ::kj::Promise<void> funcWithDataReturn(FuncWithDataReturnContext context);
 
   inline  ::schema::rpp_testing::TestInterfaceAll::Client thisCap() {
     return ::capnp::Capability::Server::thisCap()
@@ -3667,6 +3787,467 @@ private:
 class TestInterfaceAll::FuncWithMultipleListReturnsResults::Pipeline {
 public:
   typedef FuncWithMultipleListReturnsResults Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class TestInterfaceAll::FuncWithInterfaceReturnParams::Reader {
+public:
+  typedef FuncWithInterfaceReturnParams Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class TestInterfaceAll::FuncWithInterfaceReturnParams::Builder {
+public:
+  typedef FuncWithInterfaceReturnParams Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class TestInterfaceAll::FuncWithInterfaceReturnParams::Pipeline {
+public:
+  typedef FuncWithInterfaceReturnParams Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class TestInterfaceAll::FuncWithInterfaceReturnResults::Reader {
+public:
+  typedef FuncWithInterfaceReturnResults Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+  inline bool hasResult() const;
+#if !CAPNP_LITE
+  inline  ::schema::rpp_testing::TestInterfaceAll::Client getResult() const;
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class TestInterfaceAll::FuncWithInterfaceReturnResults::Builder {
+public:
+  typedef FuncWithInterfaceReturnResults Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+  inline bool hasResult();
+#if !CAPNP_LITE
+  inline  ::schema::rpp_testing::TestInterfaceAll::Client getResult();
+  inline void setResult( ::schema::rpp_testing::TestInterfaceAll::Client&& value);
+  inline void setResult( ::schema::rpp_testing::TestInterfaceAll::Client& value);
+  inline void adoptResult(::capnp::Orphan< ::schema::rpp_testing::TestInterfaceAll>&& value);
+  inline ::capnp::Orphan< ::schema::rpp_testing::TestInterfaceAll> disownResult();
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class TestInterfaceAll::FuncWithInterfaceReturnResults::Pipeline {
+public:
+  typedef FuncWithInterfaceReturnResults Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+  inline  ::schema::rpp_testing::TestInterfaceAll::Client getResult();
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class TestInterfaceAll::FuncWithTextReturnParams::Reader {
+public:
+  typedef FuncWithTextReturnParams Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class TestInterfaceAll::FuncWithTextReturnParams::Builder {
+public:
+  typedef FuncWithTextReturnParams Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class TestInterfaceAll::FuncWithTextReturnParams::Pipeline {
+public:
+  typedef FuncWithTextReturnParams Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class TestInterfaceAll::FuncWithTextReturnResults::Reader {
+public:
+  typedef FuncWithTextReturnResults Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+  inline bool hasResult() const;
+  inline  ::capnp::Text::Reader getResult() const;
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class TestInterfaceAll::FuncWithTextReturnResults::Builder {
+public:
+  typedef FuncWithTextReturnResults Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+  inline bool hasResult();
+  inline  ::capnp::Text::Builder getResult();
+  inline void setResult( ::capnp::Text::Reader value);
+  inline  ::capnp::Text::Builder initResult(unsigned int size);
+  inline void adoptResult(::capnp::Orphan< ::capnp::Text>&& value);
+  inline ::capnp::Orphan< ::capnp::Text> disownResult();
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class TestInterfaceAll::FuncWithTextReturnResults::Pipeline {
+public:
+  typedef FuncWithTextReturnResults Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class TestInterfaceAll::FuncWithDataReturnParams::Reader {
+public:
+  typedef FuncWithDataReturnParams Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class TestInterfaceAll::FuncWithDataReturnParams::Builder {
+public:
+  typedef FuncWithDataReturnParams Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class TestInterfaceAll::FuncWithDataReturnParams::Pipeline {
+public:
+  typedef FuncWithDataReturnParams Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class TestInterfaceAll::FuncWithDataReturnResults::Reader {
+public:
+  typedef FuncWithDataReturnResults Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+  inline bool hasResult() const;
+  inline  ::capnp::Data::Reader getResult() const;
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class TestInterfaceAll::FuncWithDataReturnResults::Builder {
+public:
+  typedef FuncWithDataReturnResults Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+  inline bool hasResult();
+  inline  ::capnp::Data::Builder getResult();
+  inline void setResult( ::capnp::Data::Reader value);
+  inline  ::capnp::Data::Builder initResult(unsigned int size);
+  inline void adoptResult(::capnp::Orphan< ::capnp::Data>&& value);
+  inline ::capnp::Orphan< ::capnp::Data> disownResult();
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class TestInterfaceAll::FuncWithDataReturnResults::Pipeline {
+public:
+  typedef FuncWithDataReturnResults Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
@@ -5977,6 +6558,113 @@ inline void TestInterfaceAll::FuncWithMultipleListReturnsResults::Builder::adopt
 inline ::capnp::Orphan< ::capnp::List< ::schema::rpp_testing::TestStruct1,  ::capnp::Kind::STRUCT>> TestInterfaceAll::FuncWithMultipleListReturnsResults::Builder::disownResultListStruct() {
   return ::capnp::_::PointerHelpers< ::capnp::List< ::schema::rpp_testing::TestStruct1,  ::capnp::Kind::STRUCT>>::disown(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
+}
+
+inline bool TestInterfaceAll::FuncWithInterfaceReturnResults::Reader::hasResult() const {
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool TestInterfaceAll::FuncWithInterfaceReturnResults::Builder::hasResult() {
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+#if !CAPNP_LITE
+inline  ::schema::rpp_testing::TestInterfaceAll::Client TestInterfaceAll::FuncWithInterfaceReturnResults::Reader::getResult() const {
+  return ::capnp::_::PointerHelpers< ::schema::rpp_testing::TestInterfaceAll>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::schema::rpp_testing::TestInterfaceAll::Client TestInterfaceAll::FuncWithInterfaceReturnResults::Builder::getResult() {
+  return ::capnp::_::PointerHelpers< ::schema::rpp_testing::TestInterfaceAll>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::schema::rpp_testing::TestInterfaceAll::Client TestInterfaceAll::FuncWithInterfaceReturnResults::Pipeline::getResult() {
+  return  ::schema::rpp_testing::TestInterfaceAll::Client(_typeless.getPointerField(0).asCap());
+}
+inline void TestInterfaceAll::FuncWithInterfaceReturnResults::Builder::setResult( ::schema::rpp_testing::TestInterfaceAll::Client&& cap) {
+  ::capnp::_::PointerHelpers< ::schema::rpp_testing::TestInterfaceAll>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(cap));
+}
+inline void TestInterfaceAll::FuncWithInterfaceReturnResults::Builder::setResult( ::schema::rpp_testing::TestInterfaceAll::Client& cap) {
+  ::capnp::_::PointerHelpers< ::schema::rpp_testing::TestInterfaceAll>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), cap);
+}
+inline void TestInterfaceAll::FuncWithInterfaceReturnResults::Builder::adoptResult(
+    ::capnp::Orphan< ::schema::rpp_testing::TestInterfaceAll>&& value) {
+  ::capnp::_::PointerHelpers< ::schema::rpp_testing::TestInterfaceAll>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::schema::rpp_testing::TestInterfaceAll> TestInterfaceAll::FuncWithInterfaceReturnResults::Builder::disownResult() {
+  return ::capnp::_::PointerHelpers< ::schema::rpp_testing::TestInterfaceAll>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+#endif  // !CAPNP_LITE
+
+inline bool TestInterfaceAll::FuncWithTextReturnResults::Reader::hasResult() const {
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool TestInterfaceAll::FuncWithTextReturnResults::Builder::hasResult() {
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::capnp::Text::Reader TestInterfaceAll::FuncWithTextReturnResults::Reader::getResult() const {
+  return ::capnp::_::PointerHelpers< ::capnp::Text>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::capnp::Text::Builder TestInterfaceAll::FuncWithTextReturnResults::Builder::getResult() {
+  return ::capnp::_::PointerHelpers< ::capnp::Text>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void TestInterfaceAll::FuncWithTextReturnResults::Builder::setResult( ::capnp::Text::Reader value) {
+  ::capnp::_::PointerHelpers< ::capnp::Text>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::capnp::Text::Builder TestInterfaceAll::FuncWithTextReturnResults::Builder::initResult(unsigned int size) {
+  return ::capnp::_::PointerHelpers< ::capnp::Text>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), size);
+}
+inline void TestInterfaceAll::FuncWithTextReturnResults::Builder::adoptResult(
+    ::capnp::Orphan< ::capnp::Text>&& value) {
+  ::capnp::_::PointerHelpers< ::capnp::Text>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::capnp::Text> TestInterfaceAll::FuncWithTextReturnResults::Builder::disownResult() {
+  return ::capnp::_::PointerHelpers< ::capnp::Text>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool TestInterfaceAll::FuncWithDataReturnResults::Reader::hasResult() const {
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool TestInterfaceAll::FuncWithDataReturnResults::Builder::hasResult() {
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::capnp::Data::Reader TestInterfaceAll::FuncWithDataReturnResults::Reader::getResult() const {
+  return ::capnp::_::PointerHelpers< ::capnp::Data>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::capnp::Data::Builder TestInterfaceAll::FuncWithDataReturnResults::Builder::getResult() {
+  return ::capnp::_::PointerHelpers< ::capnp::Data>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void TestInterfaceAll::FuncWithDataReturnResults::Builder::setResult( ::capnp::Data::Reader value) {
+  ::capnp::_::PointerHelpers< ::capnp::Data>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::capnp::Data::Builder TestInterfaceAll::FuncWithDataReturnResults::Builder::initResult(unsigned int size) {
+  return ::capnp::_::PointerHelpers< ::capnp::Data>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), size);
+}
+inline void TestInterfaceAll::FuncWithDataReturnResults::Builder::adoptResult(
+    ::capnp::Orphan< ::capnp::Data>&& value) {
+  ::capnp::_::PointerHelpers< ::capnp::Data>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::capnp::Data> TestInterfaceAll::FuncWithDataReturnResults::Builder::disownResult() {
+  return ::capnp::_::PointerHelpers< ::capnp::Data>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
 inline double AllocationFixedSample::Reader::getA() const {

@@ -1,0 +1,10 @@
+{
+    "Library": "test_capability",
+    "PluginTypes": [
+        {"Type": "file", "Path": "plugin_types/capability.capnp", "Name": "CapabilityConsumer"}
+    ],
+    "Plugins": [
+        {"Type": "file", "Path": "src/reader_consumer.cpp", "Name": "ReaderConsumer"},
+        {"Type": "file", "Path": "src/reader_consumer.py", "Name": "ReaderConsumerPy"}
+    ]
+}

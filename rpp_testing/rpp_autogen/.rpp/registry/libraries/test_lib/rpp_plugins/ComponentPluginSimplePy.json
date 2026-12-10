@@ -99,5 +99,5 @@
     },
     "Components": {}
   },
-  "BuildType": "RelWithDebInfo"
+  "BuildType": "Release"
 }

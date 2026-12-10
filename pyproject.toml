@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 
 [project.optional-dependencies]
 test = ["pytest>=8,<9"]
-integration = ["rpp-cli>=0.2,<0.3", "rpp-py>=0.2,<0.3"]
+integration = ["rpp-cli>=0.2,<0.3", "rpp-py>=0.3,<0.4"]
 
 [tool.setuptools]
 include-package-data = true
@@ -19,7 +19,7 @@ include-package-data = true
 version = {attr = "rpp_testing.__version__"}
 
 [tool.setuptools.package-data]
-rpp_testing = ["data/**", "rpp_autogen/**", "rpp_autogen/.rpp/**"]
+rpp_testing = ["data/**", "plugin_types/*.capnp", "rpp_autogen/**", "rpp_autogen/.rpp/**"]
 
 [tool.setuptools.packages.find]
 include = ["rpp_testing", "rpp_testing.*"]

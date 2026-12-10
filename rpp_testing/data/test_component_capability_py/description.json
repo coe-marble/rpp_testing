@@ -1,0 +1,10 @@
+{
+    "Id": "4f5b5f80-d185-49d5-9603-1f300dfcf933",
+    "Name": "python_capability_consumer",
+    "PluginType": "test_capability::CapabilityConsumer",
+    "PluginName": "test_capability::ReaderConsumerPy",
+    "Library": "test_capability",
+    "SubcomponentSpec": {},
+    "Subcomponents": {},
+    "ParentComponentInfo": null
+}

@@ -9,6 +9,7 @@
 #include "rpp_schema/rpp_testing/TestStruct1.hpp"
 #include "rpp_schema/rpp_testing/TestStruct2.hpp"
 
+namespace rpp_testing { class TestInterfaceAll; }
 
 
 namespace rpp_testing{
@@ -50,10 +51,17 @@ public:
 
     virtual std::tuple<rpp::ListConst<double>, TestStruct1::Const::List> funcWithMultipleListReturns() = 0;
 
+    virtual std::shared_ptr<::rpp_testing::TestInterfaceAll> funcWithInterfaceReturn() = 0;
+
+    virtual std::string funcWithTextReturn() = 0;
+
+    virtual rpp::DataConst funcWithDataReturn() = 0;
+
 
 };
 
 }  // namespace
+
 
 // Include the adapter headers explicitly when constructing communication adapters.
 // Keeping their implementations separate prevents optimized native calls from

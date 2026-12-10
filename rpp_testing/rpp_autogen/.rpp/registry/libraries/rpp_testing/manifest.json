@@ -8,7 +8,8 @@
             "Library": "rpp_testing",
             "ClassName": "DisturbanceGenerator2D",
             "FullyQualifiedClassName": "<class 'rpp_plugin_types.rpp_testing.DisturbanceGenerator2D.DisturbanceGenerator2D'>",
-            "RegistryPluginTypeFile": "capnp/rpp_testing/test_plugin_types.capnp"
+            "RegistryPluginTypeFile": "capnp/rpp_testing/test_plugin_types.capnp",
+            "BuildType": "Release"
         },
         "rpp_testing::MotionController2D": {
             "Name": "MotionController2D",
@@ -16,7 +17,8 @@
             "Library": "rpp_testing",
             "ClassName": "MotionController2D",
             "FullyQualifiedClassName": "<class 'rpp_plugin_types.rpp_testing.MotionController2D.MotionController2D'>",
-            "RegistryPluginTypeFile": "capnp/rpp_testing/test_plugin_types.capnp"
+            "RegistryPluginTypeFile": "capnp/rpp_testing/test_plugin_types.capnp",
+            "BuildType": "Release"
         },
         "rpp_testing::TestInterfaceAll": {
             "Name": "test",
@@ -24,9 +26,10 @@
             "Library": "rpp_testing",
             "ClassName": "TestInterfaceAll",
             "FullyQualifiedClassName": "<class 'rpp_plugin_types.rpp_testing.TestInterfaceAll.TestInterfaceAll'>",
-            "RegistryPluginTypeFile": "capnp/rpp_testing/test_plugin_types.capnp"
+            "RegistryPluginTypeFile": "capnp/rpp_testing/test_plugin_types.capnp",
+            "BuildType": "Release"
         }
     },
     "Version": "0.0.1",
-    "RegisteredRppPluginRegistratorVersion": "0.2.2"
+    "RegisteredRppPluginRegistratorVersion": "0.2.3"
 }

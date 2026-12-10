@@ -10,7 +10,8 @@
       "PluginTypeName": "rpp_testing::DisturbanceGenerator2D",
       "Library": "rpp_testing",
       "SourceLanguage": "capnp",
-      "FullyQualifiedClassName": "<class 'rpp_plugin_types.rpp_testing.DisturbanceGenerator2D.DisturbanceGenerator2D'>"
+      "FullyQualifiedClassName": "<class 'rpp_plugin_types.rpp_testing.DisturbanceGenerator2D.DisturbanceGenerator2D'>",
+      "BuildType": "Release"
     },
     "rpp_testing::MotionController2D": {
       "Id": "rpp_testing__motion_controller2_d",
@@ -20,7 +21,8 @@
       "PluginTypeName": "rpp_testing::MotionController2D",
       "Library": "rpp_testing",
       "SourceLanguage": "capnp",
-      "FullyQualifiedClassName": "<class 'rpp_plugin_types.rpp_testing.MotionController2D.MotionController2D'>"
+      "FullyQualifiedClassName": "<class 'rpp_plugin_types.rpp_testing.MotionController2D.MotionController2D'>",
+      "BuildType": "Release"
     },
     "rpp_testing::TestInterfaceAll": {
       "Id": "rpp_testing__test_interface_all",
@@ -30,7 +32,19 @@
       "PluginTypeName": "rpp_testing::TestInterfaceAll",
       "Library": "rpp_testing",
       "SourceLanguage": "capnp",
-      "FullyQualifiedClassName": "<class 'rpp_plugin_types.rpp_testing.TestInterfaceAll.TestInterfaceAll'>"
+      "FullyQualifiedClassName": "<class 'rpp_plugin_types.rpp_testing.TestInterfaceAll.TestInterfaceAll'>",
+      "BuildType": "Release"
+    },
+    "test_capability::CapabilityConsumer": {
+      "Id": "test_capability__capability_consumer",
+      "Name": "CapabilityConsumer",
+      "SourceFile": "/workspaces/rpp/ros2_ws/src/rpp_dev/src/rpp_testing/rpp_testing/rpp_autogen/.rpp/libraries/test_capability/plugin_types/capability.capnp",
+      "ClassName": "CapabilityConsumer",
+      "PluginTypeName": "test_capability::CapabilityConsumer",
+      "Library": "test_capability",
+      "SourceLanguage": "capnp",
+      "FullyQualifiedClassName": "<class 'rpp_plugin_types.test_capability.CapabilityConsumer.CapabilityConsumer'>",
+      "BuildType": "Release"
     }
   }
 }

@@ -1,0 +1,10 @@
+{
+    "Id": "32b5e061-07f6-483c-a9bb-4a56e6d68431",
+    "Name": "all_interface_types_python_component",
+    "PluginType": "rpp_testing::test",
+    "PluginName": "test_lib::AllInterfaceTypesPy",
+    "Library": "test_lib",
+    "SubcomponentSpec": {},
+    "Subcomponents": {},
+    "ParentComponentInfo": null
+}

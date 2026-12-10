@@ -44,6 +44,9 @@ interface TestInterfaceAll $Anot.plugin("test") {
   funcWithMultipleSimpleReturns @5 () -> (resultFloat :Float64, resultBool :Bool);
   funcWithMultipleStructReturns @6 () -> (resultStruct1 :TestStruct1, resultStruct2 :TestStruct2);
   funcWithMultipleListReturns @7 () -> (resultListFloat :List(Float64), resultListStruct :List(TestStruct1));
+  funcWithInterfaceReturn @8 () -> (result :TestInterfaceAll);
+  funcWithTextReturn @9 () -> (result :Text);
+  funcWithDataReturn @10 () -> (result :Data);
 }
 
 # Generated once with rpp_testing's packaged fixture and consumed by rpp_cpp.

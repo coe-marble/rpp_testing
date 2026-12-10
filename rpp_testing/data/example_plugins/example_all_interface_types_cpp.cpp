@@ -1,7 +1,5 @@
 #include <rpp_plugin_types/rpp_testing/TestInterfaceAll.hpp>
-
-
-
+#include <rpp_cpp/capability_input.hpp>
 
 class AllInterfaceTypesCpp : public rpp_testing::TestInterfaceAll
 {
@@ -114,24 +112,30 @@ class AllInterfaceTypesCpp : public rpp_testing::TestInterfaceAll
     }
 
 
+  std::shared_ptr<TestInterfaceAll> funcWithInterfaceReturn() override
+  {
+    auto instance = std::make_shared<AllInterfaceTypesCpp>();
+    instance->returned_ = true;
+    std::shared_ptr<TestInterfaceAll> child = std::move(instance);
+    return std::static_pointer_cast<TestInterfaceAll>(rpp::keep_capability_module(
+        rpp::retain_capability_module(reinterpret_cast<const void *>(&library_marker)),
+        std::move(child)));
+  }
+
+  std::string funcWithTextReturn() override {return returned_ ? "returned fixture" : "fixture";}
+
+  rpp::DataConst funcWithDataReturn() override
+  {
+    rpp::Data data(2);
+    data[0] = 17;
+    data[1] = 81;
+    return data;
+  }
+
+private:
+  static void library_marker() {}
+  bool returned_{false};
 };
-
-// interface TestInterfaceAll $Anot.plugin("test") {
-//   funcEmpty @0 () -> ();
-//   funcWithSimpleParams @1 (paramFloat :Float64, paramBool :Bool) -> (resultFloat :Float64);
-//   funcWithStructParam @2 (paramStruct1 :TestStruct1, paramStruct2 :TestStruct2) -> (resultStruct1 :TestStruct1);
-//   funcWithListParam @3 (paramListFloat :List(Float64), paramListStruct :List(TestStruct1)) -> (resultList :List(Float64));
-//   funcWithListOfStructParam @4 (paramListStruct :List(TestStruct1)) -> (resultListStruct2 :List(TestStruct2));
-//   funcWithMultipleSimpleReturns @5 () -> (resultFloat :Float64, resultBool :Bool);
-//   funcWithMultipleStructReturns @6 () -> (resultStruct1 :TestStruct1, resultStruct2 :TestStruct2);
-//   funcWithMultipleListReturns @7 () -> (resultListFloat :List(Float64), resultListStruct :List(TestStruct1));
-// }
-
-// struct TestStruct1 {
-//     x @0 :Float64;
-//     y @1 :Float64;
-//     theta @2 :Float64;
-// }
 
 // struct TestStruct2 {
 //     linear @0 :Float64;

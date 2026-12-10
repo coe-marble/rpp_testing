@@ -15,6 +15,7 @@
 #include "rpp_cpp/context.hpp"
 #include "rpp_cpp/logger.hpp"
 
+
 namespace rpp_testing::hidden{
 
 class DisturbanceGenerator2D_Adapter_Server
@@ -23,11 +24,13 @@ class DisturbanceGenerator2D_Adapter_Server
 {
 
 private:
+
     rpp_testing::DisturbanceGenerator2D* backend_;
     std::shared_ptr<rpp::ServerAdapterParams> params_ = nullptr;
     std::shared_ptr<rpp::RppLogger> logger_;
     rpp::ServerAdapterInfo info_;
     std::unique_ptr<rpp::runtime::CapnpServer> rpc_server_ = nullptr;
+
 
 public:
 
@@ -65,6 +68,7 @@ public:
         if (!params) {
             throw std::invalid_argument("Params cannot be null");
         }
+
         params_ = params;
         info_.name = params->name;
         info_.plugin_name = params->plugin_name;
@@ -79,6 +83,7 @@ public:
     }
 
     void close_adapter_server__() override {
+
         RPP_LOG_DEBUG(*logger_, "Stopping adapter RPC server: component=%s.",
                       info_.name.c_str());
         rpc_server_.reset();

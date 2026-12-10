@@ -14,6 +14,7 @@
 #include "rpp_cpp/plugin_runtime.capnp.h"
 #include "capnp_gen/rpp_testing/test_plugin_types.capnp.h"
 
+
 namespace rpp_testing::hidden{
 
 class MotionController2D_Adapter_Client
@@ -23,6 +24,7 @@ class MotionController2D_Adapter_Client
 
 
 private:
+
     std::shared_ptr<rpp::ClientAdapterParams> params_;
     std::shared_ptr<rpp::RppLogger> logger_;
     rpp::ClientAdapterInfo info_;

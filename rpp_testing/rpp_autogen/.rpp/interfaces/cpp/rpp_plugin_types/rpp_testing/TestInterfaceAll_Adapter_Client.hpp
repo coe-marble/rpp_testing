@@ -13,6 +13,7 @@
 #include "rpp_cpp/logger.hpp"
 #include "rpp_cpp/plugin_runtime.capnp.h"
 #include "capnp_gen/rpp_testing/test_plugin_types.capnp.h"
+#include "rpp_plugin_types/rpp_testing/TestInterfaceAll_Capability.hpp"
 
 namespace rpp_testing::hidden{
 
@@ -23,6 +24,9 @@ class TestInterfaceAll_Adapter_Client
 
 
 private:
+    static void capability_module_marker() {}
+    std::shared_ptr<void> capability_module_ = rpp::retain_capability_module(
+        reinterpret_cast<const void *>(&capability_module_marker));
     std::shared_ptr<rpp::ClientAdapterParams> params_;
     std::shared_ptr<rpp::RppLogger> logger_;
     rpp::ClientAdapterInfo info_;
@@ -319,6 +323,77 @@ public:
         auto response_owner = executor_->get().retain(std::move(response));
         RPP_LOG_DEBUG(*logger_, "Component call completed: component=%s method=funcWithMultipleListReturns.", info_.name.c_str());
         return std::make_tuple(rpp::ListConst<double>(response_owner->getResultListFloat(), response_owner), TestStruct1::Const::List(response_owner->getResultListStruct(), response_owner));
+        });
+    }
+
+    std::shared_ptr<::rpp_testing::TestInterfaceAll> funcWithInterfaceReturn() override {
+        if (!executor_.has_value()) {
+            RPP_LOG_DEBUG(*logger_, "Calling component: component=%s method=funcWithInterfaceReturn.",
+                          info_.name.c_str());
+            auto request = backend_.funcWithInterfaceReturnRequest();
+
+
+        auto response = request.send().wait(io_->waitScope);
+        RPP_LOG_DEBUG(*logger_, "Component call completed: component=%s method=funcWithInterfaceReturn.", info_.name.c_str());
+        return response.hasResult() ? ::rpp_testing::hidden::import_result_TestInterfaceAll(response.getResult(), io_, executor_ ? &executor_->get() : nullptr, capability_module_) : nullptr;
+        }
+        return executor_->get().call([this](kj::AsyncIoContext& io) {
+        RPP_LOG_DEBUG(*logger_, "Calling component: component=%s method=funcWithInterfaceReturn.",
+                      info_.name.c_str());
+        auto request = backend_.funcWithInterfaceReturnRequest();
+
+
+        auto response = request.send().wait(io.waitScope);
+        RPP_LOG_DEBUG(*logger_, "Component call completed: component=%s method=funcWithInterfaceReturn.", info_.name.c_str());
+        return response.hasResult() ? ::rpp_testing::hidden::import_result_TestInterfaceAll(response.getResult(), io_, executor_ ? &executor_->get() : nullptr, capability_module_) : nullptr;
+        });
+    }
+
+    std::string funcWithTextReturn() override {
+        if (!executor_.has_value()) {
+            RPP_LOG_DEBUG(*logger_, "Calling component: component=%s method=funcWithTextReturn.",
+                          info_.name.c_str());
+            auto request = backend_.funcWithTextReturnRequest();
+
+
+        auto response = request.send().wait(io_->waitScope);
+        RPP_LOG_DEBUG(*logger_, "Component call completed: component=%s method=funcWithTextReturn.", info_.name.c_str());
+        return rpp::copy_capability_text(response.getResult());
+        }
+        return executor_->get().call([this](kj::AsyncIoContext& io) {
+        RPP_LOG_DEBUG(*logger_, "Calling component: component=%s method=funcWithTextReturn.",
+                      info_.name.c_str());
+        auto request = backend_.funcWithTextReturnRequest();
+
+
+        auto response = request.send().wait(io.waitScope);
+        RPP_LOG_DEBUG(*logger_, "Component call completed: component=%s method=funcWithTextReturn.", info_.name.c_str());
+        return rpp::copy_capability_text(response.getResult());
+        });
+    }
+
+    rpp::DataConst funcWithDataReturn() override {
+        if (!executor_.has_value()) {
+            RPP_LOG_DEBUG(*logger_, "Calling component: component=%s method=funcWithDataReturn.",
+                          info_.name.c_str());
+            auto request = backend_.funcWithDataReturnRequest();
+
+
+        auto response = request.send().wait(io_->waitScope);
+        auto response_owner = std::make_shared<decltype(response)>(std::move(response));
+        RPP_LOG_DEBUG(*logger_, "Component call completed: component=%s method=funcWithDataReturn.", info_.name.c_str());
+        return rpp::DataConst(response_owner->getResult(), response_owner);
+        }
+        return executor_->get().call([this](kj::AsyncIoContext& io) {
+        RPP_LOG_DEBUG(*logger_, "Calling component: component=%s method=funcWithDataReturn.",
+                      info_.name.c_str());
+        auto request = backend_.funcWithDataReturnRequest();
+
+
+        auto response = request.send().wait(io.waitScope);
+        auto response_owner = executor_->get().retain(std::move(response));
+        RPP_LOG_DEBUG(*logger_, "Component call completed: component=%s method=funcWithDataReturn.", info_.name.c_str());
+        return rpp::DataConst(response_owner->getResult(), response_owner);
         });
     }
 

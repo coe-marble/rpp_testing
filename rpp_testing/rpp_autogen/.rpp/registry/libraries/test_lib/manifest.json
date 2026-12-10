@@ -1,6 +1,18 @@
 {
     "Library": "test_lib",
     "Plugins": {
+        "test_lib::AllInterfaceTypesPy": {
+            "Name": "AllInterfaceTypesPy",
+            "PluginName": "test_lib::AllInterfaceTypesPy",
+            "PluginType": "rpp_testing::TestInterfaceAll",
+            "PluginTypeLibrary": "rpp_testing",
+            "Library": "test_lib",
+            "Description": "No description provided.",
+            "SourceFile": "plugins/example_all_interface_types_py.py",
+            "IsCasadi": false,
+            "SourceLanguage": "python",
+            "BuildType": "Release"
+        },
         "test_lib::ComponentPluginComplexPy": {
             "Name": "ComponentPluginComplexPy",
             "PluginName": "test_lib::ComponentPluginComplexPy",
@@ -11,7 +23,7 @@
             "SourceFile": "plugins/example_plugin_complex_py.py",
             "IsCasadi": false,
             "SourceLanguage": "python",
-            "BuildType": "RelWithDebInfo"
+            "BuildType": "Release"
         },
         "test_lib::ComponentPluginSimplePy": {
             "Name": "ComponentPluginSimplePy",
@@ -23,7 +35,7 @@
             "SourceFile": "plugins/example_plugin_simple_py.py",
             "IsCasadi": false,
             "SourceLanguage": "python",
-            "BuildType": "RelWithDebInfo"
+            "BuildType": "Release"
         },
         "test_lib::AllInterfaceTypesCpp": {
             "Name": "AllInterfaceTypesCpp",
@@ -35,7 +47,7 @@
             "SourceFile": "plugins/example_all_interface_types_cpp.cpp",
             "IsCasadi": false,
             "SourceLanguage": "cpp",
-            "BuildType": "RelWithDebInfo"
+            "BuildType": "Release"
         },
         "test_lib::DataInterfaceCpp": {
             "Name": "DataInterfaceCpp",
@@ -47,7 +59,7 @@
             "SourceFile": "plugins/example_data_interface_cpp.cpp",
             "IsCasadi": false,
             "SourceLanguage": "cpp",
-            "BuildType": "RelWithDebInfo"
+            "BuildType": "Release"
         },
         "test_lib::ComponentPluginSimpleCpp": {
             "Name": "ComponentPluginSimpleCpp",
@@ -59,7 +71,7 @@
             "SourceFile": "plugins/example_plugin_simple_cpp.cpp",
             "IsCasadi": false,
             "SourceLanguage": "cpp",
-            "BuildType": "RelWithDebInfo"
+            "BuildType": "Release"
         },
         "test_lib::ComponentPluginComplexCpp": {
             "Name": "ComponentPluginComplexCpp",
@@ -71,7 +83,7 @@
             "SourceFile": "plugins/example_plugin_complex_cpp.cpp",
             "IsCasadi": false,
             "SourceLanguage": "cpp",
-            "BuildType": "RelWithDebInfo"
+            "BuildType": "Release"
         }
     },
     "PluginTypes": {},
