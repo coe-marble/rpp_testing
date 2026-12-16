@@ -19,7 +19,14 @@ include-package-data = true
 version = {attr = "rpp_testing.__version__"}
 
 [tool.setuptools.package-data]
-rpp_testing = ["data/**", "plugin_types/*.capnp", "rpp_autogen/**", "rpp_autogen/.rpp/**"]
+rpp_testing = [
+    "data/**",
+    "plugin_types/*.capnp",
+    "rpp_autogen/**",
+    "rpp_autogen/.rpp/**",
+    "rpp_autogen/.rpp/.initialized",
+    "rpp_autogen/.rpp/.test_setup_complete",
+]
 
 [tool.setuptools.packages.find]
 include = ["rpp_testing", "rpp_testing.*"]
