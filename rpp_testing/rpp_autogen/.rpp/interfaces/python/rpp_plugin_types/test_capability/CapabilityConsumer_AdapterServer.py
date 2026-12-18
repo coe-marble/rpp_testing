@@ -149,7 +149,7 @@ class CapabilityConsumer_AdapterServer(capnp_schema.get_server_class("test_capab
         self._logger.debug(
             f"Backend completed: component={self._adapter_server_info.name!r}, "
             f"method='readBoundSample'.")
-        return result
+        return capnp_schema.to_capnp_value(result)
 
     async def copyReader(self, **kwargs)-> ValueReader | None:
         if self._backend is None:
@@ -166,7 +166,7 @@ class CapabilityConsumer_AdapterServer(capnp_schema.get_server_class("test_capab
             f"method='copyReader'.")
         reply = kwargs["_context"].results
         if result is not None:
-            reply.reader = export_capability(result, 'test_capability', 'ValueReader', self._logger)
+            reply.reader = export_capability(result, 'test_capability', 'ValueReader', self._logger, wire_schema=reply.schema.fields['reader'].schema)
 
     async def getReader(self, **kwargs)-> ValueReader | None:
         if self._backend is None:
@@ -183,5 +183,5 @@ class CapabilityConsumer_AdapterServer(capnp_schema.get_server_class("test_capab
             f"method='getReader'.")
         reply = kwargs["_context"].results
         if result is not None:
-            reply.reader = export_capability(result, 'test_capability', 'ValueReader', self._logger)
+            reply.reader = export_capability(result, 'test_capability', 'ValueReader', self._logger, wire_schema=reply.schema.fields['reader'].schema)
 

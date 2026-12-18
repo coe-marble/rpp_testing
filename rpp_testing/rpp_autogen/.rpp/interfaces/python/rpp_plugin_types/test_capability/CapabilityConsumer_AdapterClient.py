@@ -16,15 +16,7 @@ import asyncio
 from rpp_schema.test_capability.Sample import Sample as _Sample
 
 def _to_capnp_value(value):
-    if hasattr(value, "as_dict"):
-        return value.as_dict()
-    if hasattr(value, "to_dict"):
-        return value.to_dict()
-    if isinstance(value, (list, tuple)):
-        return [_to_capnp_value(item) for item in value]
-    if isinstance(value, dict):
-        return {key: _to_capnp_value(item) for key, item in value.items()}
-    return value
+    return capnp_schema.to_capnp_value(value, convert_readers=True)
 
 class CapabilityConsumer_AdapterClient(CapabilityConsumer):
     Sample = _Sample
@@ -247,9 +239,12 @@ class CapabilityConsumer_AdapterClient(CapabilityConsumer):
                 return await self._bindReader_on_executor__(reader=reader)
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
+        executor = self._component_call_executor
+        # Only async callers on the connection loop can skip the handoff.
+        if isinstance(executor, ComponentCallExecutor) and executor.owns_current_loop():
+            return await self._bindReader_on_executor__(reader=reader)
         return await asyncio.wrap_future(
-            self._component_call_executor.submit(
-                self._bindReader_on_executor__(reader=reader)))
+            executor.submit(self._bindReader_on_executor__(reader=reader)))
 
     async def _bindReader_on_executor__(self, reader: ValueReader | None, **kwargs)-> None:
         client = self._wire_client()
@@ -259,8 +254,9 @@ class CapabilityConsumer_AdapterClient(CapabilityConsumer):
             f"Calling component: component={self._adapter_client_info.name!r}, "
             f"method='bindReader'.")
         wire_arguments = {}
+        wire_fields = client.schema.methods_inherited['bindReader'].param_type.fields
         if reader is not None:
-            wire_arguments['reader'] = export_capability(reader, 'test_capability', 'ValueReader', self._logger)
+            wire_arguments['reader'] = export_capability(reader, 'test_capability', 'ValueReader', self._logger, wire_schema=wire_fields['reader'].schema)
         response = await client.bindReader(**wire_arguments)
         self._logger.debug(
             f"Component call completed: component={self._adapter_client_info.name!r}, "
@@ -288,9 +284,12 @@ class CapabilityConsumer_AdapterClient(CapabilityConsumer):
                 return await self._readBoundValue_on_executor__()
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
+        executor = self._component_call_executor
+        # Only async callers on the connection loop can skip the handoff.
+        if isinstance(executor, ComponentCallExecutor) and executor.owns_current_loop():
+            return await self._readBoundValue_on_executor__()
         return await asyncio.wrap_future(
-            self._component_call_executor.submit(
-                self._readBoundValue_on_executor__()))
+            executor.submit(self._readBoundValue_on_executor__()))
 
     async def _readBoundValue_on_executor__(self, **kwargs)-> int:
         client = self._wire_client()
@@ -327,9 +326,12 @@ class CapabilityConsumer_AdapterClient(CapabilityConsumer):
                 return await self._readBoundSample_on_executor__(sample=sample, values=values, cells=cells, label=label)
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
+        executor = self._component_call_executor
+        # Only async callers on the connection loop can skip the handoff.
+        if isinstance(executor, ComponentCallExecutor) and executor.owns_current_loop():
+            return await self._readBoundSample_on_executor__(sample=sample, values=values, cells=cells, label=label)
         return await asyncio.wrap_future(
-            self._component_call_executor.submit(
-                self._readBoundSample_on_executor__(sample=sample, values=values, cells=cells, label=label)))
+            executor.submit(self._readBoundSample_on_executor__(sample=sample, values=values, cells=cells, label=label)))
 
     async def _readBoundSample_on_executor__(self, sample: Sample, values: List[int], cells: bytes, label: str, **kwargs)-> Tuple[Sample, List[int], bytes, str]:
         client = self._wire_client()
@@ -366,9 +368,12 @@ class CapabilityConsumer_AdapterClient(CapabilityConsumer):
                 return await self._copyReader_on_executor__()
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
+        executor = self._component_call_executor
+        # Only async callers on the connection loop can skip the handoff.
+        if isinstance(executor, ComponentCallExecutor) and executor.owns_current_loop():
+            return await self._copyReader_on_executor__()
         return await asyncio.wrap_future(
-            self._component_call_executor.submit(
-                self._copyReader_on_executor__()))
+            executor.submit(self._copyReader_on_executor__()))
 
     async def _copyReader_on_executor__(self, **kwargs)-> ValueReader | None:
         client = self._wire_client()
@@ -405,9 +410,12 @@ class CapabilityConsumer_AdapterClient(CapabilityConsumer):
                 return await self._getReader_on_executor__()
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
+        executor = self._component_call_executor
+        # Only async callers on the connection loop can skip the handoff.
+        if isinstance(executor, ComponentCallExecutor) and executor.owns_current_loop():
+            return await self._getReader_on_executor__()
         return await asyncio.wrap_future(
-            self._component_call_executor.submit(
-                self._getReader_on_executor__()))
+            executor.submit(self._getReader_on_executor__()))
 
     async def _getReader_on_executor__(self, **kwargs)-> ValueReader | None:
         client = self._wire_client()

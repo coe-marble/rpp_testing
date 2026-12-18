@@ -134,5 +134,5 @@ class ValueReader_AdapterServer(capnp_schema.get_server_class("test_capability::
         self._logger.debug(
             f"Backend completed: component={self._adapter_server_info.name!r}, "
             f"method='readSample'.")
-        return result
+        return capnp_schema.to_capnp_value(result)
 

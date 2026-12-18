@@ -16,15 +16,7 @@ import asyncio
 from rpp_schema.test_capability.Sample import Sample as _Sample
 
 def _to_capnp_value(value):
-    if hasattr(value, "as_dict"):
-        return value.as_dict()
-    if hasattr(value, "to_dict"):
-        return value.to_dict()
-    if isinstance(value, (list, tuple)):
-        return [_to_capnp_value(item) for item in value]
-    if isinstance(value, dict):
-        return {key: _to_capnp_value(item) for key, item in value.items()}
-    return value
+    return capnp_schema.to_capnp_value(value, convert_readers=True)
 
 class ValueReader_AdapterClient(ValueReader):
     Sample = _Sample
@@ -247,9 +239,12 @@ class ValueReader_AdapterClient(ValueReader):
                 return await self._getValue_on_executor__()
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
+        executor = self._component_call_executor
+        # Only async callers on the connection loop can skip the handoff.
+        if isinstance(executor, ComponentCallExecutor) and executor.owns_current_loop():
+            return await self._getValue_on_executor__()
         return await asyncio.wrap_future(
-            self._component_call_executor.submit(
-                self._getValue_on_executor__()))
+            executor.submit(self._getValue_on_executor__()))
 
     async def _getValue_on_executor__(self, **kwargs)-> int:
         client = self._wire_client()
@@ -286,9 +281,12 @@ class ValueReader_AdapterClient(ValueReader):
                 return await self._readSample_on_executor__(sample=sample, values=values, cells=cells, label=label)
             raise RuntimeError(
                 "Client is not connected. Call connect_adapter_client__() first.")
+        executor = self._component_call_executor
+        # Only async callers on the connection loop can skip the handoff.
+        if isinstance(executor, ComponentCallExecutor) and executor.owns_current_loop():
+            return await self._readSample_on_executor__(sample=sample, values=values, cells=cells, label=label)
         return await asyncio.wrap_future(
-            self._component_call_executor.submit(
-                self._readSample_on_executor__(sample=sample, values=values, cells=cells, label=label)))
+            executor.submit(self._readSample_on_executor__(sample=sample, values=values, cells=cells, label=label)))
 
     async def _readSample_on_executor__(self, sample: Sample, values: List[int], cells: bytes, label: str, **kwargs)-> Tuple[Sample, List[int], bytes, str]:
         client = self._wire_client()
